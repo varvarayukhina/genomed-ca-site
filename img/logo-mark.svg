@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.81 1.80 55.79 64.40" role="img">
+  <title>Genomed · Compact header</title>
+  <g id="symbol" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="arc" stroke="#0C1A33" d="M53.4 13.8 A28 28 0 1 0 53.4 54.2" stroke-width="7.4"/>
+    <path id="base-pairs" stroke="#1C9E9A" d="M30.2 23.5H39.8 M30.2 44.5H39.8" stroke-width="2.1"/>
+    <path id="strand-one" stroke="#1C9E9A" d="M26.5 15.4C26.5 24 29 29 35 34S43.5 44 43.5 52.6" stroke-width="3.4"/>
+    <path id="strand-two" stroke="#1C9E9A" d="M43.5 15.4C43.5 23 41.7 26.6 38.6 30.4 M31.4 37.6C28.3 41.4 26.5 45 26.5 52.6" stroke-width="3.4"/>
+  </g>
+  </svg>

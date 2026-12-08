@@ -105,17 +105,9 @@ function renderLangs() {
     onclick: () => setLang(l.id),
   }, l.short)));
 }
-function renderPopularQueries() {
-  $('#pop').replaceChildren(...t('popularList').map((w) => el('button', {
-    type: 'button',
-    onclick: () => { input.value = w; openResults(); input.focus(); },
-  }, w)));
-}
-
 export function renderAll() {
   applyStatic();
   renderLangs();
-  renderPopularQueries();
   renderers.forEach((fn) => fn());
   if (input.value.trim() && !panel.hidden) openResults();
   document.dispatchEvent(new CustomEvent('gm:render', { detail: { lang: state.lang } }));

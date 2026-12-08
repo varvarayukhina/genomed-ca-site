@@ -1,0 +1,173 @@
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion .hero {
+    --motion-drift: 32px;
+    --motion-spread: 24px;
+    --motion-zoom: .055;
+    view-timeline: --hero-exit block;
+  }
+
+  .js-motion .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: translate3d(var(--motion-x, 0px), var(--motion-y, 0px), 0)
+      scale(calc(1 + var(--motion-pointer-zoom, 0)));
+  }
+
+  .js-motion .hero__media img {
+    animation: motion-breathe 14s ease-in-out 1500ms infinite alternate paused;
+  }
+
+  .js-motion .motion-hero-visible .hero__media img {
+    animation-play-state: running;
+  }
+
+  @keyframes motion-breathe {
+    from { transform: none; }
+    to { transform: translateY(-2px) scale(1.009); }
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    .js-motion .hero__media,
+    .js-motion .hero__l1,
+    .js-motion .hero__l2 {
+      animation: var(--motion-exit) linear both;
+      animation-timeline: --hero-exit;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .js-motion .hero__media { --motion-exit: motion-image-exit; }
+    .js-motion .hero__l1 { --motion-exit: motion-line-left; }
+    .js-motion .hero__l2 { --motion-exit: motion-line-right; }
+
+    @keyframes motion-image-exit {
+      to {
+        transform: translate3d(calc(var(--motion-x, 0px) + 8px),
+          calc(var(--motion-y, 0px) + var(--motion-drift)), 0)
+          scale(calc(1 + var(--motion-pointer-zoom, 0) + var(--motion-zoom)));
+      }
+    }
+
+    @keyframes motion-line-left {
+      to { transform: translateX(calc(-1 * var(--motion-spread))); }
+    }
+
+    @keyframes motion-line-right {
+      to { transform: translateX(var(--motion-spread)); }
+    }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: exit 0% exit 100%)) {
+    .js-motion .hero__media {
+      transform: translate3d(calc(var(--motion-x, 0px) + var(--motion-scroll, 0) * 8px),
+        calc(var(--motion-y, 0px) + var(--motion-scroll, 0) * var(--motion-drift)), 0)
+        scale(calc(1 + var(--motion-pointer-zoom, 0) + var(--motion-scroll, 0) * var(--motion-zoom)));
+    }
+
+    .js-motion .hero__l1 {
+      transform: translateX(calc(-1 * var(--motion-scroll, 0) * var(--motion-spread)));
+    }
+
+    .js-motion .hero__l2 {
+      transform: translateX(calc(var(--motion-scroll, 0) * var(--motion-spread)));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .js-motion .hero {
+      --motion-drift: 19px;
+      --motion-spread: 8px;
+      --motion-zoom: .034;
+    }
+  }
+
+  .js-motion .motion-crossfade img {
+    opacity: 0;
+    transition: none;
+  }
+
+  .js-motion .motion-crossfade img.motion-dir-base,
+  .js-motion .motion-crossfade img.motion-dir-incoming {
+    opacity: 1;
+  }
+
+  .js-motion .motion-dir-incoming { z-index: 1; }
+
+  .js-motion #q-panel { transform-origin: top center; }
+
+  .js-motion #q-panel.motion-panel-closing[hidden] {
+    display: block !important;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html.js-motion #pop-list .pcard:hover { transform: translateY(-2px); }
+  }
+
+  html.js-motion .motion-value { position: relative; }
+
+  html.js-motion .motion-value-out {
+    position: absolute;
+    top: 0;
+    right: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  html.js-motion .pcard__price > .motion-value-out { left: 0; }
+
+  html.js-motion #map .pin.is-active.motion-pin-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 2px solid var(--turq);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: motion-pin-pulse 560ms var(--ease) 70ms both;
+  }
+
+  @keyframes motion-pin-pulse {
+    from { transform: scale(.9); opacity: .46; }
+    to { transform: scale(1.85); opacity: 0; }
+  }
+
+  html.js-motion .cp > .wrap { position: relative; }
+
+  html.js-motion #cp-matrix { --motion-view-display: grid; }
+  html.js-motion #cp-list { --motion-view-display: block; }
+
+  html.js-motion .motion-view-out[hidden] {
+    display: var(--motion-view-display) !important;
+    position: absolute;
+    top: var(--motion-view-top);
+    inset-inline: 0;
+    max-height: var(--motion-view-height);
+    overflow: clip;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .js-motion .step.motion-step-draw { border-top-color: transparent; }
+
+  .js-motion .motion-step-draw::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    border-top: 1px solid var(--ink);
+    transform-origin: left center;
+    animation: motion-draw 490ms var(--ease) var(--motion-step-delay) backwards;
+  }
+
+  @keyframes motion-draw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

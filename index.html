@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Геномед — генетические исследования</title>
+  <meta name="description" content="Генетические исследования Геномед для Казахстана, Кыргызстана и Узбекистана.">
+  <meta name="theme-color" content="#E9F0F6">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="motion.css">
+  <script type="module" src="home.js"></script>
+  <script type="module" src="motion.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <div class="top" id="top">
+    <header class="bar">
+      <div class="bar__in wrap">
+        <a class="brand" href="#hero" data-i18n-aria="home" aria-label="Геномед — на главную">
+          <img src="img/logo.svg" alt="" width="88" height="44">
+        </a>
+        <nav class="nav" id="nav" data-i18n-aria="menu" aria-label="Меню">
+          <a href="#dirs" data-i18n="navDirs">Направления</a>
+          <a href="catalog.html" data-page="catalog.html" data-i18n="navCatalog">Анализы</a>
+          <a href="#steps" data-i18n="navSteps">Как сдать</a>
+          <a href="#doctors" data-i18n="navDoctors">Врачам</a>
+          <a href="#offices" data-i18n="navOffices">Адреса</a>
+        </nav>
+        <div class="langs" id="langs" role="group" data-i18n-aria="langLabel" aria-label="Язык сайта"></div>
+        <a class="btn btn--primary bar__cta" href="catalog.html" data-page="catalog.html">
+          <span data-i18n="ctaPick">Подобрать анализ</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu" aria-label="Меню">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="find">
+      <div class="find__in wrap">
+        <div class="search" role="search">
+          <label class="sr" for="q" data-i18n="searchLabel">Поиск анализа</label>
+          <svg class="ico search__ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="text" inputmode="search" enterkeyhint="search" role="combobox"
+                 aria-autocomplete="list" aria-expanded="false" aria-controls="q-list"
+                 autocomplete="off" spellcheck="false" data-i18n-ph="searchPh">
+          <kbd class="search__kbd" aria-hidden="true">/</kbd>
+          <button class="search__clear" type="button" hidden data-i18n-aria="clear" aria-label="Очистить поиск">
+            <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+          <div class="search__panel" id="q-panel" hidden>
+            <p class="search__status" id="q-status" aria-live="polite"></p>
+            <ul class="search__list" id="q-list" role="listbox" data-i18n-aria="searchLabel" aria-label="Поиск анализа"></ul>
+            <button class="search__all" id="q-all" type="button">
+              <span data-i18n="showAll">Все результаты в каталоге</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pop">
+          <span class="pop__label" data-i18n="popular">Часто ищут</span>
+          <div class="pop__list" id="pop"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <picture class="hero__media">
+        <source media="(max-width: 760px)" srcset="img/hero-dna-portrait.webp">
+        <img src="img/hero-dna.webp" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero__in wrap">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__l1" data-i18n="heroL1">Каждый ген.</span>
+          <span class="hero__l2" data-i18n="heroL2">Ясный ответ.</span>
+        </h1>
+        <p class="hero__sub" data-i18n="heroSub"></p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="catalog.html" data-page="catalog.html">
+            <span data-i18n="ctaPick">Подобрать анализ</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#doctors" data-i18n="heroCta2">Врачам и клиникам</a>
+        </div>
+        <p class="hero__countries">
+          <span lang="kk">Қазақстан</span>
+          <span lang="ky">Кыргызстан</span>
+          <span lang="uz-Latn">O‘zbekiston</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="dirs" id="dirs" aria-labelledby="dirs-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="dirs-title" data-i18n="dirsTitle">Направления исследований</h2>
+          <p data-i18n="dirsLead"></p>
+        </div>
+        <div class="dirs__body">
+          <ol class="dirs__list" id="dirs-list"></ol>
+          <div class="dirs__media" id="dirs-media" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="popular" id="popular" aria-labelledby="pop-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="pop-title" data-i18n="popTitle">Популярные анализы</h2>
+          <p data-i18n="popLead"></p>
+        </div>
+        <div class="popular__bar">
+          <div class="seg" id="country-home" role="group"></div>
+          <a class="btn btn--ghost" href="catalog.html" data-page="catalog.html">
+            <span data-i18n="allCatalog">Весь каталог</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <ul class="pop-grid" id="pop-list"></ul>
+        <p class="note" id="pop-note"></p>
+      </div>
+    </section>
+
+    <section class="steps" id="steps" aria-labelledby="steps-title">
+      <div class="wrap">
+        <h2 id="steps-title" data-i18n="stepsTitle">Как пройти исследование</h2>
+        <ol class="steps__list" id="steps-list"></ol>
+      </div>
+    </section>
+
+    <section class="doc" id="doctors" aria-labelledby="doc-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="doc-title" data-i18n="docTitle">Врачам и клиникам</h2>
+          <p data-i18n="docLead"></p>
+        </div>
+        <div class="doc__grid" id="doc-grid"></div>
+      </div>
+    </section>
+
+    <section class="offices" id="offices" aria-labelledby="off-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="off-title" data-i18n="offTitle">Офисы Геномед</h2>
+          <p data-i18n="offLead"></p>
+        </div>
+        <div class="offices__body">
+          <div class="map" id="map" aria-hidden="true">
+            <img src="img/map-ca.svg" alt="" width="1000" height="760">
+            <span class="map__label" style="left:48.05%;top:38.54%" lang="kk">Қазақстан</span>
+            <span class="map__label" style="left:32.99%;top:68.78%" lang="uz-Latn">O‘zbekiston</span>
+            <span class="map__label" style="left:70.39%;top:75.12%" lang="ky">Кыргызстан</span>
+          </div>
+          <ul class="offices__list" id="offices-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a class="brand" href="#hero" data-i18n-aria="home" aria-label="Геномед — на главную">
+        <img src="img/logo.svg" alt="" width="88" height="44">
+      </a>
+      <nav class="foot__nav" data-i18n-aria="menu" aria-label="Меню">
+        <a href="#dirs" data-i18n="navDirs">Направления</a>
+        <a href="catalog.html" data-page="catalog.html" data-i18n="navCatalog">Анализы</a>
+        <a href="#steps" data-i18n="navSteps">Как сдать</a>
+        <a href="#doctors" data-i18n="navDoctors">Врачам</a>
+        <a href="#offices" data-i18n="navOffices">Адреса</a>
+      </nav>
+      <p class="foot__disc" data-i18n="disclaimer"></p>
+      <p class="foot__copy" data-i18n="copy">© Геномед, 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

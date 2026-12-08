@@ -22,6 +22,7 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
 
   <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
@@ -80,19 +81,26 @@
   </div>
 
   <main id="main">
-    <section class="cp" aria-labelledby="cp-title">
+    <section class="ch" aria-labelledby="cp-title">
       <div class="wrap">
-        <div class="head">
-          <h1 id="cp-title" data-i18n="catTitle">Каталог анализов</h1>
-          <p data-i18n="leadType"></p>
-        </div>
-        <div class="cp__bar">
-          <div class="seg" id="country" role="group"></div>
-        </div>
-          <div class="vb">
-            <nav class="type-nav" id="type-nav" data-i18n-aria="typeLabel" aria-label="Тип анализа"></nav>
-            <div class="results" id="results"></div>
+        <div class="ch__top">
+          <div class="ch__text">
+            <h1 id="cp-title" data-i18n="catTitle">Каталог анализов</h1>
+            <p data-i18n="leadType"></p>
           </div>
+          <div class="seg seg--dark" id="country" role="group"></div>
+        </div>
+        <div class="type-tiles" id="type-tiles" role="group" data-i18n-aria="typeLabel" aria-label="Тип анализа"></div>
+      </div>
+    </section>
+
+    <section class="cb" aria-live="polite">
+      <div class="wrap">
+        <div class="cb__bar">
+          <p class="cb__count" id="cb-count"></p>
+          <div class="seg" id="sort" role="group" data-i18n-aria="sortLabel" aria-label="Сортировка"></div>
+        </div>
+        <div class="results" id="results"></div>
         <p class="note" id="cp-note"></p>
       </div>
     </section>

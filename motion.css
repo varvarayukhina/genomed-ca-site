@@ -117,21 +117,6 @@
 
   html.js-motion .pcard__price > .motion-value-out { left: 0; }
 
-  html.js-motion #map .pin.is-active.motion-pin-pulse::after {
-    content: "";
-    position: absolute;
-    inset: -9px;
-    border: 2px solid var(--turq);
-    border-radius: 50%;
-    pointer-events: none;
-    animation: motion-pin-pulse 560ms var(--ease) 70ms both;
-  }
-
-  @keyframes motion-pin-pulse {
-    from { transform: scale(.9); opacity: .46; }
-    to { transform: scale(1.85); opacity: 0; }
-  }
-
   html.js-motion .cp > .wrap { position: relative; }
 
   html.js-motion #cp-matrix { --motion-view-display: grid; }

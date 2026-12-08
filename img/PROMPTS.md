@@ -80,3 +80,64 @@ Image 1 was the first capsule draft. Image 2 was the desktop hero.
 ```text
 Render a square 1024 × 1024 glass product illustration. Keep the elegant clear two-piece medicine capsule angled from lower left to upper right, cleanly centered and fully inside the frame as in Image 1. Keep its fine central joining seam and two gently closed round ends. Make the encapsulated DNA sculpture distinctly smaller than in Image 1, about half the length and no more than half the width of the capsule, entirely detached inside it, with visible empty glass space around both ends and all sides. The small double helix has two continuous muted turquoise glass backbones and short matching muted turquoise rungs, #1C9E9A to #3FC4BE, with no lapis blue rungs. Image 2 is the strict style target for clear and finely frosted icy glass, a broad diffuse upper-left key light, soft faint caustics, and an uninterrupted high-key neutral icy blue-gray backdrop. Set the studio material to the very pale #E9F0F6 to match Image 2's rendered #E4EDF6. Keep it flat and uniform edge to edge, no darkening, color cast, vignette, horizon, hard shadow or floor line. Keep edge reflections cool, with no gold, red, green, purple, electric blue or bright cyan. No lettering, text, numbers, imprint, logo, watermark, powder, beads, separate droplets or people.
 ```
+
+## Catalog test-type illustrations
+
+The six illustrations were generated with the built-in image generation tool and visually checked in both export formats. The selected 1254 × 1254 renders were resized to 1024 × 1024 with Lanczos resampling. Each WebP was encoded with `cwebp -q 84`.
+
+Corner samples are the outermost pixels in top-left, top-right, bottom-left and bottom-right order. Each PNG is within three 8-bit RGB levels per channel at all four corresponding corners of its closest reference. Regenerations count additional image generation calls after the first draft.
+
+| Illustration | PNG bytes | WebP bytes | PNG corner colors | WebP corner colors | Closest PNG reference | Regenerations |
+| --- | ---: | ---: | --- | --- | --- | ---: |
+| type-carrier | [775,812](src/type-carrier.png) | [20,800](type-carrier.webp) | `#DDEAF5`, `#DEEAF5`, `#DDE8F4`, `#DDE8F5` | `#E1EBF5`, `#E2ECF6`, `#E1EBF5`, `#E2ECF6` | dir-hered (max. 1) | 1 |
+| type-genes | [997,911](src/type-genes.png) | [30,706](type-genes.webp) | `#DBE7F5`, `#DBE7F5`, `#DCE5F5`, `#DBE5F4` | `#DBE9F5`, `#DEEAF6`, `#DEEAF6`, `#DEEAF6` | dir-preg (max. 3) | 2 |
+| type-panels | [856,398](src/type-panels.png) | [41,904](type-panels.webp) | `#DDEAF5`, `#DDEAF5`, `#DCE7F3`, `#DCE7F4` | `#E1EBF5`, `#E1EBF5`, `#E1EBF5`, `#E1EBF5` | dir-hered (max. 2) | 1 |
+| type-exome | [916,394](src/type-exome.png) | [41,558](type-exome.webp) | `#DCE9F5`, `#DCE9F5`, `#DCE6F3`, `#DBE7F4` | `#E1EBF5`, `#E1EAF7`, `#DEEAF6`, `#DEECF7` | dir-preg (max. 3) | 1 |
+| type-newborn | [819,727](src/type-newborn.png) | [21,412](type-newborn.webp) | `#DDE9F5`, `#DDE9F4`, `#DDE7F4`, `#DCE7F4` | `#E1EBF5`, `#E1EBF5`, `#E1EBF5`, `#E1EBF5` | dir-preg (max. 2) | 1 |
+| type-other | [878,154](src/type-other.png) | [22,022](type-other.webp) | `#DDEAF5`, `#DFEAF5`, `#DDE8F3`, `#DDE8F4` | `#E1EBF5`, `#E1EBF5`, `#E1EBF5`, `#E1EBF5` | dir-hered (max. 1) | 1 |
+
+### Shared prompt for the five draft-based renders
+
+Image 1 was that illustration’s first draft. Image 2 was `src/dir-pgx.png`. Each full prompt used the shared block followed by a blank line and the corresponding subject block.
+
+```text
+Create a new square 1024 × 1024 catalog illustration. Image 1 is the composition and subject draft. Image 2 is the strict studio and backdrop reference. Bring Image 1 into the exact lighter, less saturated neutral icy-blue-gray studio of Image 2. The rendered empty field must look like the empty margins of Image 2, approximately #E3ECF5 across all four corners and all surrounding negative space. Use a very pale sRGB #EDF3F8 studio material to compensate for render shading. Keep the field flat and seamless, with no gradient, vignette, horizon, grounding line or white spot. Match the existing series' photoreal 3D product photography, polished clear crystal with selectively frosted icy-white glass, delicate edge refraction, highly restrained cool iridescence, a broad diffuse softbox from the upper left and faint soft caustics confined near the objects. Keep only clear glass, icy white, deep lapis #1D3C8F and muted turquoise #1C9E9A to #3FC4BE as called for by the subject. Eliminate warm, purple, bright cyan, electric-blue, green and rainbow glints. Show all objects completely with clean air on all sides. No hard shadow, text, letters, pseudo-letters, numbers, marks, logo, watermark, UI, people, faces or baby imagery.
+```
+
+### type-carrier
+
+```text
+Keep two separate clear spheres, each containing one short glass DNA helix with a single matching muted turquoise base-pair rung and all remaining rungs completely colorless. Scale the pair down together to occupy only the middle 72% of the frame width with about 14% empty space on both left and right. Make each inner helix a little shorter, with visible separation between every end and the sphere wall. Hold them side by side with a thin clear gap and a subtle vertical offset.
+```
+
+### type-genes
+
+Image 1 was the accepted carrier-screening render. Image 2 was `src/dir-pgx.png`. The full prompt was submitted as follows.
+
+```text
+Create a new square 1024 × 1024 photoreal 3D glass product illustration for a genetic-test catalog. Image 1 is a reference for how one single turquoise base-pair rung can stand out against uncolored glass DNA, and for the build of the twisted DNA backbones. Image 2 is the reference for the actual high-key icy-blue-gray background and glass lighting. Make a new composition of one short isolated DNA double helix seen through a round convex magnifying lens. Use a clean three-quarter view, the clear lens slightly in front of the short diagonal strand. Make the entire short helix visible inside the round optical area of the lens, with a small amount of negative space around both ends. Add a short unmarked clear handle on the lower right so the lens reads as a magnifier. Form the helix as one double-twisted ladder with precisely two continuous clear and softly frosted glass backbones, with distinct short base-pair rungs spanning the space between the two backbones. The short strand has about one and a half turns. Exactly one of the existing central rungs uses muted turquoise glass (#1C9E9A to #3FC4BE). The other rungs are strictly uncolored icy-white or clear glass. The turquoise rung is structural and spans the entire interior width directly from one backbone to the opposite backbone, with both endpoints clearly attached to them. All the rungs are spaced along the DNA axis and each end touches a backbone. There are no crossbars linking adjacent rungs, no broken bases or additional turquoise objects. Gentle optical magnification with subtly curved glass edges. Keep the combined sculpture centered, occupying about two-thirds of the square with generous, uninterrupted margins. Match the reference's polished glass, restrained ice-white edge refraction, soft upper-left light and faint soft caustics. Leave a seamless flat matte neutral pale icy-blue-gray backdrop around #E3ECF5, with a very pale #EDF3F8 material. No vignette, gradient, floor line, hard shadow, warm tint, rainbow glints, lettering, text, numerals, markings, logos, watermark, people, faces or baby imagery.
+```
+
+### type-panels
+
+```text
+Preserve the row of five short upright glass DNA segments and the slim unmarked clear glass rack, with just the second and fourth backbones in muted turquoise and the other three backbones in clear or frosted glass. Keep the lapis and turquoise base-pair rungs gentle and controlled. Make the complete rack and all five segments slightly smaller in the square, about 74% of the frame width, with clear space around the whole object.
+```
+
+### type-exome
+
+```text
+Preserve the open coiled shape of one long, continuous glass double helix, with distinct big loose loops, two exposed ends, and many small transverse base-pair rungs in lapis and muted turquoise. Keep the big loops airy with visible clear space between them. Maintain the same centered silhouette, reducing the composition a touch to keep broad margins.
+```
+
+### type-newborn
+
+```text
+Preserve the clear rounded glass drop cradled in a larger simple open glass shell. The clear droplet must remain distinct and visually smaller than the shell in overall volume. Shorten the little turquoise helix inside the drop by about a fifth, keeping both ends clearly inside it and both strands with their rungs readable. Keep the turquoise glow mild and remove any champagne or rainbow reflections on the shell.
+```
+
+### type-other
+
+```text
+Preserve a few softly rounded bacillus rods and small round cocci, with a slightly frosted organic inner volume and thin, clear cell envelopes. Use only clear glass or muted turquoise. Keep the three larger rods and the small cocci suspended in the center, with generous blank space and distinct outlines. Give the backgrounds between all shapes the same tone as the margins.
+```

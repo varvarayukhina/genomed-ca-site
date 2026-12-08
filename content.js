@@ -54,7 +54,7 @@ export const UI = {
     docLead: 'Исследования Геномед, сгруппированные по специальностям. Нажмите на название, чтобы открыть его в каталоге.',
     navOffices: 'Адреса',
     offTitle: 'Офисы Геномед',
-    offLead: 'Адреса и контакты Геномед в регионе. Нажмите на офис, чтобы увидеть его на карте.',
+    offLead: 'Адреса и контакты Геномед в регионе.',
     hoursLabel: 'Часы работы',
     phoneLabel: 'Телефон',
     emailLabel: 'Почта',
@@ -86,6 +86,11 @@ export const UI = {
     typeLabel: 'Тип анализа',
     leadSit: 'Выберите ситуацию — ниже появятся подходящие исследования с ценами и сроками.',
     leadType: 'Исследования, сгруппированные по типу анализа: от НИПТ до экзома и генома.',
+    allTypes: 'Все анализы',
+    sortLabel: 'Сортировка',
+    sortPrice: 'Сначала дешевле',
+    sortDays: 'Сначала быстрее',
+    sortName: 'По алфавиту',
     disclaimer: 'Имеются противопоказания, необходима консультация специалиста.',
     copy: '© Геномед, 2026',
     brand: 'Геномед',
@@ -135,7 +140,7 @@ export const UI = {
     docLead: 'Геномед зерттеулері мамандықтар бойынша топтастырылған. Каталогта ашу үшін атауын басыңыз.',
     navOffices: 'Мекенжайлар',
     offTitle: 'Геномед кеңселері',
-    offLead: 'Өңірдегі Геномед мекенжайлары мен байланыс деректері. Картадан көру үшін кеңсені басыңыз.',
+    offLead: 'Өңірдегі Геномед мекенжайлары мен байланыс деректері.',
     hoursLabel: 'Жұмыс уақыты',
     phoneLabel: 'Телефон',
     emailLabel: 'Пошта',
@@ -167,6 +172,11 @@ export const UI = {
     typeLabel: 'Талдау түрі',
     leadSit: 'Жағдайды таңдаңыз — төменде бағалары мен мерзімдері көрсетілген қолайлы зерттеулер шығады.',
     leadType: 'Талдау түрі бойынша топтастырылған зерттеулер: НИПТ-тен экзом мен геномға дейін.',
+    allTypes: 'Барлық талдаулар',
+    sortLabel: 'Сұрыптау',
+    sortPrice: 'Алдымен арзанырақ',
+    sortDays: 'Алдымен тезірек',
+    sortName: 'Әліпби бойынша',
     disclaimer: 'Қарсы көрсетілімдері бар. Маманмен кеңесу қажет.',
     copy: '© Геномед, 2026',
     brand: 'Геномед',
@@ -216,7 +226,7 @@ export const UI = {
     docLead: 'Геномед изилдөөлөрү адистиктер боюнча топтоштурулган. Каталогдо ачуу үчүн аталышын басыңыз.',
     navOffices: 'Даректер',
     offTitle: 'Геномед кеңселери',
-    offLead: 'Аймактагы Геномед даректери жана байланыштары. Картадан көрүү үчүн кеңсени басыңыз.',
+    offLead: 'Аймактагы Геномед даректери жана байланыштары.',
     hoursLabel: 'Иш убактысы',
     phoneLabel: 'Телефон',
     emailLabel: 'Почта',
@@ -248,6 +258,11 @@ export const UI = {
     typeLabel: 'Анализдин түрү',
     leadSit: 'Абалды тандаңыз — төмөндө баалары жана мөөнөттөрү менен ылайыктуу изилдөөлөр чыгат.',
     leadType: 'Анализдин түрү боюнча топтоштурулган изилдөөлөр: НИПТтен экзом жана геномго чейин.',
+    allTypes: 'Бардык анализдер',
+    sortLabel: 'Иргөө',
+    sortPrice: 'Адегенде арзаныраак',
+    sortDays: 'Адегенде тезирээк',
+    sortName: 'Алфавит боюнча',
     disclaimer: 'Каршы көрсөтмөлөрү бар. Адис менен кеңешүү зарыл.',
     copy: '© Геномед, 2026',
     brand: 'Геномед',
@@ -297,7 +312,7 @@ export const UI = {
     docLead: 'Genomed tekshiruvlari mutaxassisliklar bo‘yicha guruhlangan. Katalogda ochish uchun nomini bosing.',
     navOffices: 'Manzillar',
     offTitle: 'Genomed ofislari',
-    offLead: 'Mintaqadagi Genomed manzillari va aloqa ma’lumotlari. Xaritada ko‘rish uchun ofisni bosing.',
+    offLead: 'Mintaqadagi Genomed manzillari va aloqa ma’lumotlari.',
     hoursLabel: 'Ish vaqti',
     phoneLabel: 'Telefon',
     emailLabel: 'Pochta',
@@ -329,6 +344,11 @@ export const UI = {
     typeLabel: 'Tahlil turi',
     leadSit: 'Vaziyatni tanlang — quyida narxi va muddati ko‘rsatilgan mos tekshiruvlar chiqadi.',
     leadType: 'Tahlil turi bo‘yicha guruhlangan tekshiruvlar: NIPTdan ekzom va genomgacha.',
+    allTypes: 'Barcha tahlillar',
+    sortLabel: 'Saralash',
+    sortPrice: 'Avval arzonroq',
+    sortDays: 'Avval tezroq',
+    sortName: 'Alifbo bo‘yicha',
     disclaimer: 'Qarshi ko‘rsatmalar mavjud. Mutaxassis maslahatini olish zarur.',
     copy: '© Genomed, 2026',
     brand: 'Genomed',
@@ -417,12 +437,12 @@ export const SPECS = [
     name: { ru: 'Онкологам', kk: 'Онкологтарға', ky: 'Онкологдорго', uz: 'Onkologlarga' } },
 ];
 
-// Офисы. pin — положение на img/map-ca.svg в % (tools/build_map.py).
+// Офисы. map — точечная карта страны офиса, pin — город на ней в % (tools/build_country_map.py).
 // Ташкент — с genomedmgc.uz (08.12.2026). Алматы — юрадрес ТОО «Genomed (Геномед)» в реестре goszakup.gov.kz
 // и справочниках; телефон — из шапки price.genomedlab.com.
 export const OFFICES = [
   {
-    id: 'tashkent', pin: [51.27, 74.15], label: 'bottom',
+    id: 'tashkent', map: 'img/map-uz.svg', mapAspect: '1000 / 620', pin: [73.21, 50.68],
     city: { ru: 'Ташкент', kk: 'Ташкент', ky: 'Ташкент', uz: 'Toshkent' },
     country: { ru: 'Узбекистан', kk: 'Өзбекстан', ky: 'Өзбекстан', uz: 'O‘zbekiston' },
     address: {
@@ -432,10 +452,10 @@ export const OFFICES = [
       uz: 'Toshkent sh., Rakatboshi ko‘chasi, 29/31 (SwissLab hududida)',
     },
     hours: {
-      ru: 'Понедельник–суббота 07:00–16:00, воскресенье 07:00–15:00',
-      kk: 'Дүйсенбі–сенбі 07:00–16:00, жексенбі 07:00–15:00',
-      ky: 'Дүйшөмбү–ишемби 07:00–16:00, жекшемби 07:00–15:00',
-      uz: 'Dushanba–shanba 07:00–16:00, yakshanba 07:00–15:00',
+      ru: ['Понедельник–суббота: 07:00–16:00', 'Воскресенье: 07:00–15:00'],
+      kk: ['Дүйсенбі–сенбі: 07:00–16:00', 'Жексенбі: 07:00–15:00'],
+      ky: ['Дүйшөмбү–ишемби: 07:00–16:00', 'Жекшемби: 07:00–15:00'],
+      uz: ['Dushanba–shanba: 07:00–16:00', 'Yakshanba: 07:00–15:00'],
     },
     phone: '+998 88 410 10 75', tel: '+998884101075',
     email: 'info@genomedmgc.uz', telegram: 'https://t.me/Genomed_MGC',
@@ -443,7 +463,7 @@ export const OFFICES = [
     gis: 'https://2gis.uz/tashkent/search/' + encodeURIComponent('Ракатбоши 29/31'),
   },
   {
-    id: 'almaty', pin: [71.14, 64.69], label: 'top',
+    id: 'almaty', map: 'img/map-kz.svg', mapAspect: '1000 / 620', pin: [71.76, 75.16],
     city: { ru: 'Алматы', kk: 'Алматы', ky: 'Алматы', uz: 'Olmaota' },
     country: { ru: 'Казахстан', kk: 'Қазақстан', ky: 'Казакстан', uz: 'Qozog‘iston' },
     address: {
@@ -477,46 +497,57 @@ export const SIT_NAMES = {
 // Типы анализов (что исследуется) — для вариантов каталога.
 export const TYPE_NAMES = {
   nipt: {
+    img: 'img/dir-preg.webp',
     name: { ru: 'НИПТ и тесты по крови беременной', kk: 'НИПТ және жүкті әйелдің қанынан жасалатын тесттер', ky: 'НИПТ жана кош бойлуу аялдын канынан жасалуучу тесттер', uz: 'NIPT va homilador ayol qonidan qilinadigan testlar' },
     desc: { ru: 'Скрининг: анализ внеклеточной ДНК плода в крови матери. Результат с высоким риском подтверждают инвазивной диагностикой.', kk: 'Скрининг: ана қанындағы ұрықтың жасушадан тыс ДНҚ-сын талдау. Жоғары қауіп анықталса, нәтиже инвазивті диагностикамен расталады.', ky: 'Скрининг: эненин канындагы түйүлдүктүн клеткадан тышкаркы ДНКсын талдоо. Жогорку тобокелдик жыйынтыгын инвазивдүү диагностика менен ырасташат.', uz: 'Skrining: ona qonidagi homilaning hujayradan tashqari DNKsi tahlili. Yuqori xavf natijasi invaziv diagnostika bilan tasdiqlanadi.' },
   },
   chrom: {
+    img: 'img/dir-hered.webp',
     name: { ru: 'Хромосомы', kk: 'Хромосомалар', ky: 'Хромосомалар', uz: 'Xromosomalar' },
     desc: { ru: 'Кариотип и хромосомный микроматричный анализ: поиск изменений числа и структуры хромосом.', kk: 'Кариотип және хромосомалық микроматрицалық талдау: хромосомалар саны мен құрылымының өзгерістерін іздеу.', ky: 'Кариотип жана хромосомалык микроматрицалык анализ: хромосомалардын санындагы жана түзүлүшүндөгү өзгөрүүлөрдү издөө.', uz: 'Kariotip va xromosom mikromatritsa tahlili: xromosomalar soni va tuzilishidagi o‘zgarishlarni izlash.' },
   },
   pgt: {
+    img: 'img/dir-ivf.webp',
     name: { ru: 'Проверка эмбрионов при ЭКО', kk: 'ЭКҰ кезінде эмбриондарды тексеру', ky: 'ЭКО учурунда эмбриондорду текшерүү', uz: 'EKUda embrionlarni tekshirish' },
     desc: { ru: 'Преимплантационное генетическое тестирование эмбрионов до переноса в полость матки.', kk: 'Жатыр қуысына ауыстыруға дейін эмбриондардың имплантация алдындағы генетикалық тестілеуі.', ky: 'Эмбриондорду жатын көңдөйүнө которгонго чейин имплантацияга чейинки генетикалык тестирлөө.', uz: 'Embrionlarni bachadonga ko‘chirishdan oldin implantatsiyadan oldingi genetik tekshiruv.' },
   },
   carrier: {
+    img: 'img/type-carrier.webp',
     name: { ru: 'Скрининг носительства', kk: 'Тасымалдаушылыққа скрининг', ky: 'Алып жүрүүчүлүккө скрининг', uz: 'Tashuvchilikka skrining' },
     desc: { ru: 'Ищет у будущих родителей скрытое носительство вариантов, связанных с наследственными заболеваниями.', kk: 'Болашақ ата-аналардан тұқым қуалайтын аурулармен байланысты нұсқалардың жасырын тасымалдаушылығын іздейді.', ky: 'Келечектеги ата-энелерде тукум куума оорулар менен байланышкан варианттардын жашыруун алып жүрүүчүлүгүн издейт.', uz: 'Bo‘lajak ota-onalarda irsiy kasalliklar bilan bog‘liq variantlarning yashirin tashuvchiligini izlaydi.' },
   },
   genes: {
+    img: 'img/type-genes.webp',
     name: { ru: 'Отдельные гены и варианты', kk: 'Жекелеген гендер мен нұсқалар', ky: 'Айрым гендер жана варианттар', uz: 'Alohida genlar va variantlar' },
     desc: { ru: 'Точечные исследования: один ген или несколько известных вариантов.', kk: 'Нақты зерттеулер: бір ген немесе бірнеше белгілі нұсқа.', ky: 'Так изилдөөлөр: бир ген же бир нече белгилүү вариант.', uz: 'Aniq tekshiruvlar: bitta gen yoki bir nechta ma’lum variant.' },
   },
   panels: {
+    img: 'img/type-panels.webp',
     name: { ru: 'Панели генов', kk: 'Гендер панельдері', ky: 'Гендердин панелдери', uz: 'Genlar panellari' },
     desc: { ru: 'Одновременный анализ группы генов, связанных с определённой группой заболеваний.', kk: 'Белгілі бір аурулар тобымен байланысты гендер тобын бір мезгілде талдау.', ky: 'Белгилүү бир оорулар тобу менен байланышкан гендердин тобун бир убакта талдоо.', uz: 'Muayyan kasalliklar guruhi bilan bog‘liq genlar guruhini bir vaqtda tahlil qilish.' },
   },
   exome: {
+    img: 'img/type-exome.webp',
     name: { ru: 'Экзом и геном', kk: 'Экзом және геном', ky: 'Экзом жана геном', uz: 'Ekzom va genom' },
     desc: { ru: 'Широкий поиск: экзом — кодирующие участки генов, геном — практически вся ДНК.', kk: 'Кең іздеу: экзом — гендердің кодтаушы бөліктері, геном — іс жүзінде бүкіл ДНҚ.', ky: 'Кеңири издөө: экзом — гендердин коддоочу бөлүктөрү, геном — дээрлик бардык ДНК.', uz: 'Keng qidiruv: ekzom — genlarning kodlovchi qismlari, genom — deyarli butun DNK.' },
   },
   pgx: {
+    img: 'img/dir-pgx.webp',
     name: { ru: 'Фармакогенетика', kk: 'Фармакогенетика', ky: 'Фармакогенетика', uz: 'Farmakogenetika' },
     desc: { ru: 'Как варианты генов влияют на действие и переносимость лекарств.', kk: 'Гендердің нұсқалары дәрілердің әсері мен көтерімділігіне қалай ықпал етеді.', ky: 'Гендердин варианттары дарылардын аракетине жана көтөрүмдүүлүгүнө кандай таасир этет.', uz: 'Gen variantlari dorilarning samarasini va nojo‘ya ta’sirlar xavfini qanday o‘zgartiradi.' },
   },
   kin: {
+    img: 'img/dir-kin.webp',
     name: { ru: 'ДНК-тесты на родство', kk: 'Туыстыққа арналған ДНҚ-тесттер', ky: 'Туугандыкты аныктоочу ДНК-тесттер', uz: 'Qarindoshlikni aniqlash uchun DNK-testlar' },
     desc: { ru: 'Установление отцовства, материнства и родства по образцам ДНК.', kk: 'ДНҚ үлгілері бойынша әкелікті, аналықты және туыстықты анықтау.', ky: 'ДНК үлгүлөрү боюнча аталыкты, энеликти жана туугандыкты аныктоо.', uz: 'DNK namunalari bo‘yicha otalik, onalik va qarindoshlikni aniqlash.' },
   },
   newborn: {
+    img: 'img/type-newborn.webp',
     name: { ru: 'Неонатальный скрининг', kk: 'Неонаталдық скрининг', ky: 'Неонаталдык скрининг', uz: 'Neonatal skrining' },
     desc: { ru: 'Генетический скрининг новорождённого на ряд наследственных заболеваний до появления симптомов.', kk: 'Жаңа туған нәрестені бірқатар тұқым қуалайтын ауруларға белгілер пайда болғанға дейін генетикалық скринингтен өткізу.', ky: 'Жаңы төрөлгөн баланы бир катар тукум куума ооруларга белгилер пайда болгонго чейин генетикалык скринингден өткөрүү.', uz: 'Yangi tug‘ilgan chaqaloqni bir qator irsiy kasalliklarga belgilar paydo bo‘lgunga qadar genetik skriningdan o‘tkazish.' },
   },
   other: {
+    img: 'img/type-other.webp',
     name: { ru: 'Другие исследования', kk: 'Басқа зерттеулер', ky: 'Башка изилдөөлөр', uz: 'Boshqa tekshiruvlar' },
     desc: { ru: 'Рецептивность эндометрия и микробиом кишечника.', kk: 'Эндометрийдің рецептивтілігі және ішек микробиомы.', ky: 'Эндометрийдин эмбрионду кабыл алууга даярдыгы жана ичеги микробиому.', uz: 'Endometriy retseptivligi va ichak mikrobiomi.' },
   },

@@ -90,39 +90,26 @@ function renderDoctors() {
 }
 onRender(renderDoctors);
 
-/* ── офисы и карта ── */
-let officeActive = OFFICES[0].id;
-function setOffice(id) {
-  officeActive = id;
-  $$('.pin').forEach((p) => p.classList.toggle('is-active', p.dataset.office === id));
-  $$('.office').forEach((o) => o.classList.toggle('is-active', o.dataset.office === id));
-}
+/* ── офисы: у каждого своя карта страны ── */
 onRender(() => {
-  const map = $('#map');
-  $$('.pin', map).forEach((p) => p.remove());
-  map.append(...OFFICES.map((o) => el('span', {
-    class: `pin pin--${o.label}`, 'data-office': o.id, style: `left:${o.pin[0]}%;top:${o.pin[1]}%`,
-    onclick: () => setOffice(o.id),
-  }, el('span', { class: 'pin__name' }, o.city[state.lang]))));
   $('#offices-list').replaceChildren(...OFFICES.map((o) => {
     const rows = [];
-    if (o.hours) rows.push([t('hoursLabel'), o.hours[state.lang]]);
+    if (o.hours) rows.push([t('hoursLabel'), el('span', { class: 'office__hours' }, ...o.hours[state.lang].map((h) => el('span', {}, h)))]);
     rows.push([t('phoneLabel'), el('a', { href: `tel:${o.tel}` }, o.phone)]);
     if (o.email) rows.push([t('emailLabel'), el('a', { href: `mailto:${o.email}` }, o.email)]);
     if (o.telegram) rows.push(['Telegram', el('a', { href: o.telegram, target: '_blank', rel: 'noopener' }, o.telegram.replace('https://t.me/', '@'))]);
-    return el('li', {
-      class: 'office', 'data-office': o.id,
-      onpointerenter: () => setOffice(o.id),
-      onfocusin: () => setOffice(o.id),
-    },
-    el('h3', {}, el('span', { class: 'office__city' }, o.city[state.lang]), el('span', { class: 'office__country' }, o.country[state.lang])),
-    el('p', { class: 'office__addr' }, o.address[state.lang]),
-    el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])),
-    el('div', { class: 'office__maps' },
-      el('a', { href: o.yandex, target: '_blank', rel: 'noopener' }, t('mapYandex'), icon('arrow')),
-      el('a', { href: o.gis, target: '_blank', rel: 'noopener' }, t('map2gis'), icon('arrow'))));
+    return el('li', { class: 'office', 'data-office': o.id },
+      el('div', { class: 'omap', style: `aspect-ratio:${o.mapAspect}`, 'aria-hidden': 'true' },
+        el('img', { src: o.map, alt: '', loading: 'lazy', decoding: 'async' }),
+        el('span', { class: 'pin', style: `left:${o.pin[0]}%;top:${o.pin[1]}%` },
+          el('span', { class: 'pin__name' }, o.city[state.lang]))),
+      el('h3', { class: 'office__head' }, el('span', { class: 'office__city' }, o.city[state.lang]), el('span', { class: 'office__country' }, o.country[state.lang])),
+      el('p', { class: 'office__addr' }, o.address[state.lang]),
+      el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])),
+      el('div', { class: 'office__maps' },
+        el('a', { href: o.yandex, target: '_blank', rel: 'noopener' }, t('mapYandex'), icon('arrow')),
+        el('a', { href: o.gis, target: '_blank', rel: 'noopener' }, t('map2gis'), icon('arrow'))));
   }));
-  setOffice(officeActive);
 });
 
 renderAll();

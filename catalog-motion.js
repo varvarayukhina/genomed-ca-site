@@ -83,7 +83,7 @@ function crossfadePrices(previousBlocks) {
 function syncResults() {
   const previous = rendered;
   const blocks = [...results.children];
-  const links = $$('a[data-ty]', nav);
+  const links = nav ? $$('a[data-ty]', nav) : [];
   const titles = $$('.vgroup__title', results).map((title) => title.textContent).join('\n');
   const query = new URLSearchParams(location.search).get('q');
   rendered = { blocks, links, titles, query, country: state.country };

@@ -285,7 +285,8 @@ function startMotion() {
   function revealMap() {
     mapRevealed = true;
     revealObserver.unobserve(map);
-    animate(map.querySelector('img'), [
+    const art = map.querySelector('svg, img');
+    if (art) animate(art, [
       { transform: 'scale(1.02)', opacity: .35 },
       { transform: 'none', opacity: 1 },
     ], 460);

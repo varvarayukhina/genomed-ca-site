@@ -70,7 +70,7 @@ const DAYS = {
 };
 /** [цена, срок] для выбранной страны или null */
 export const offer = (test) => test[state.country];
-export const fmtPrice = (p) => (state.country === 'kz' ? `${nf.format(p)} ₸` : `${nf.format(p)} ${t('curUz')}`);
+export const fmtPrice = (p) => `${nf.format(p)}\u00a0${state.country === 'kz' ? '₸' : t('curUz')}`;
 export const fmtDays = (n) => DAYS[state.lang](n);
 
 export function renderCountry(box) {

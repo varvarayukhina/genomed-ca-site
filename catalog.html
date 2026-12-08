@@ -7,12 +7,12 @@
   <meta name="description" content="Генетические исследования Геномед для Казахстана, Кыргызстана и Узбекистана.">
   <meta name="theme-color" content="#E9F0F6">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="img/logo-latin.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="motion.css">
-  <script type="module" src="catalog-page.js"></script>
+  <script type="module" src="catalog.js"></script>
   <script type="module" src="catalog-motion.js"></script>
 </head>
 <body data-title-key="catTitle">
@@ -30,7 +30,7 @@
     <header class="bar">
       <div class="bar__in wrap">
         <a class="brand" href="index.html" data-page="index.html" data-i18n-aria="home" aria-label="Геномед — на главную">
-          <img src="img/logo.svg" alt="" width="88" height="44">
+          <img src="img/logo-latin.svg" alt="" width="88" height="44">
         </a>
         <nav class="nav" id="nav" data-i18n-aria="menu" aria-label="Меню">
           <a href="index.html#dirs" data-page="index.html" data-hash="dirs" data-i18n="navDirs">Направления</a>
@@ -84,33 +84,15 @@
       <div class="wrap">
         <div class="head">
           <h1 id="cp-title" data-i18n="catTitle">Каталог анализов</h1>
-          <p data-i18n="catPageLead"></p>
+          <p data-i18n="leadType"></p>
         </div>
         <div class="cp__bar">
-          <div class="seg" id="view" role="group" data-i18n-aria="catTitle" aria-label="Каталог анализов"></div>
           <div class="seg" id="country" role="group"></div>
         </div>
-
-        <div class="cp-matrix" id="cp-matrix">
-          <div class="sit-nav" id="sit-nav" role="tablist" aria-orientation="vertical" data-i18n-aria="sitLabel" aria-label="Ситуация"></div>
-          <div class="sit-panel" id="sit-panel" role="tabpanel"></div>
-        </div>
-
-        <div class="cp-list" id="cp-list" hidden>
-          <div class="cat__bar">
-            <div class="tabs" id="sit-filter" role="group" data-i18n-aria="sitLabel" aria-label="Ситуация"></div>
-            <div class="cat__meta">
-              <button class="qchip" id="qchip" type="button" hidden>
-                <span id="qchip-text"></span>
-                <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
-              </button>
-              <p class="cat__count" id="cat-count" aria-live="polite"></p>
-            </div>
+          <div class="vb">
+            <nav class="type-nav" id="type-nav" data-i18n-aria="typeLabel" aria-label="Тип анализа"></nav>
+            <div class="results" id="results"></div>
           </div>
-          <div class="cp-table-wrap"><table class="cp-table" id="cp-table"></table></div>
-          <p class="cat__empty" id="cat-empty" hidden data-i18n="empty"></p>
-        </div>
-
         <p class="note" id="cp-note"></p>
       </div>
     </section>
@@ -119,7 +101,7 @@
   <footer class="foot">
     <div class="wrap foot__in">
       <a class="brand" href="index.html" data-page="index.html" data-i18n-aria="home" aria-label="Геномед — на главную">
-        <img src="img/logo.svg" alt="" width="88" height="44">
+        <img src="img/logo-latin.svg" alt="" width="88" height="44">
       </a>
       <nav class="foot__nav" data-i18n-aria="menu" aria-label="Меню">
         <a href="index.html#dirs" data-page="index.html" data-hash="dirs" data-i18n="navDirs">Направления</a>

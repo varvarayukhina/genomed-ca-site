@@ -1,19 +1,19 @@
 // Главная: направления, популярные анализы, шаги, врачам, офисы.
 import { DIRS, SPECS, OFFICES } from './content.js';
-import { TESTS, POPULAR, SITUATIONS } from './catalog-data.js';
+import { TESTS, POPULAR } from './catalog-data.js';
 import {
   $, $$, el, icon, state, t, onRender, renderAll, initSearch, catalogUrl,
   offer, fmtPrice, fmtDays, renderCountry,
 } from './common.js';
 
 const dirById = new Map(DIRS.map((d) => [d.id, d]));
-// направление на главной → первая ситуация каталога с этим направлением
-const sitForDir = (dir) => SITUATIONS.find((s) => s.dir === dir).id;
+// направление на главной → тип анализа в каталоге
+const TYPE_FOR_DIR = { preg: 'nipt', ivf: 'pgt', hered: 'exome', onco: 'panels', kin: 'kin', pgx: 'pgx' };
 const toTest = (code) => { location.href = catalogUrl({}, `#t-${code}`); };
 
 initSearch({
   pick: toTest,
-  showAll: (q) => { location.href = catalogUrl({ q, view: 'list' }); },
+  showAll: (q) => { location.href = catalogUrl({ q }); },
 });
 
 /* ── направления ── */
@@ -24,7 +24,7 @@ function setActiveDir(id) {
 onRender(() => {
   $('#dirs-list').replaceChildren(...DIRS.map((d) => el('li', {},
     el('a', {
-      class: 'dir', href: catalogUrl({ sit: sitForDir(d.id) }), 'data-dir': d.id,
+      class: 'dir', href: catalogUrl({}, `#ty-${TYPE_FOR_DIR[d.id]}`), 'data-dir': d.id,
       onpointerenter: () => setActiveDir(d.id),
       onfocus: () => setActiveDir(d.id),
     },

@@ -3,6 +3,7 @@
 // uz / kz: [цена, срок в рабочих днях]; null — нет в прайсе страны.
 export const SITUATIONS = [{"id": "plan", "dir": "ivf", "cells": {"base": ["1681", "0704"], "ext": ["1950", "2695", "2313"], "full": ["0575", "2696", "1682", "2715"]}}, {"id": "preg", "dir": "preg", "cells": {"base": ["2255", "1110", "0026", "0834", "2368"], "ext": ["1438", "1724", "0016", "0498"], "full": ["2789", "1416", "0589", "1947"]}}, {"id": "ivf", "dir": "ivf", "cells": {"base": ["0013", "0793"], "ext": ["1795", "1889", "2315", "1892"], "full": ["1427", "1453", "1887", "1353"]}}, {"id": "loss", "dir": "ivf", "cells": {"base": ["0001", "0023"], "ext": ["0682", "1868"], "full": ["1487"]}}, {"id": "diag", "dir": "hered", "cells": {"base": ["2363", "0012", "0552"], "ext": ["0224", "1304", "0823", "0671", "0826", "1466", "0523", "0824", "0839"], "full": ["0554", "0841", "1945", "0856", "1341", "1893"]}}, {"id": "newborn", "dir": "hered", "cells": {"base": ["3212"], "ext": ["3213"], "full": []}}, {"id": "cancer", "dir": "onco", "cells": {"base": ["0005"], "ext": ["0559", "0788", "0262", "1974", "1975", "1973", "1978"], "full": ["0829", "0787", "1979"]}}, {"id": "drugs", "dir": "pgx", "cells": {"base": ["0006", "0661", "0660"], "ext": ["0941", "1117", "1339"], "full": []}}, {"id": "kin", "dir": "kin", "cells": {"base": ["0705", "1733", "2276"], "ext": ["0697", "0753", "0693", "2287", "2268", "2269"], "full": ["0036", "2288", "2271"]}}, {"id": "health", "dir": "pgx", "cells": {"base": ["0881", "0894", "0655", "0900", "0003"], "ext": ["0002", "1192", "1198"], "full": ["3047"]}}];
 export const POPULAR = ["0016", "1795", "1681", "0554", "0005", "0705", "0013", "0552"];
+export const TYPES = ["nipt", "chrom", "pgt", "carrier", "genes", "panels", "exome", "pgx", "kin", "newborn", "other"];
 export const TESTS = {
  "1681": {
   "name": {
@@ -23,7 +24,8 @@ export const TESTS = {
   "kz": [
    42000,
    10
-  ]
+  ],
+  "type": "carrier"
  },
  "0704": {
   "name": {
@@ -44,7 +46,8 @@ export const TESTS = {
   "kz": [
    57000,
    14
-  ]
+  ],
+  "type": "carrier"
  },
  "1950": {
   "name": {
@@ -65,7 +68,8 @@ export const TESTS = {
   "kz": [
    96000,
    30
-  ]
+  ],
+  "type": "carrier"
  },
  "2695": {
   "name": {
@@ -86,7 +90,8 @@ export const TESTS = {
   "kz": [
    470400,
    45
-  ]
+  ],
+  "type": "carrier"
  },
  "2313": {
   "name": {
@@ -107,7 +112,8 @@ export const TESTS = {
   "kz": [
    525600,
    45
-  ]
+  ],
+  "type": "carrier"
  },
  "0575": {
   "name": {
@@ -128,7 +134,8 @@ export const TESTS = {
   "kz": [
    180000,
    45
-  ]
+  ],
+  "type": "carrier"
  },
  "2696": {
   "name": {
@@ -149,7 +156,8 @@ export const TESTS = {
   "kz": [
    624600,
    45
-  ]
+  ],
+  "type": "carrier"
  },
  "1682": {
   "name": {
@@ -170,7 +178,8 @@ export const TESTS = {
   "kz": [
    420000,
    21
-  ]
+  ],
+  "type": "carrier"
  },
  "2715": {
   "name": {
@@ -191,7 +200,8 @@ export const TESTS = {
   "kz": [
    510000,
    35
-  ]
+  ],
+  "type": "carrier"
  },
  "2255": {
   "name": {
@@ -209,7 +219,8 @@ export const TESTS = {
    3627000,
    8
   ],
-  "kz": null
+  "kz": null,
+  "type": "nipt"
  },
  "1110": {
   "name": {
@@ -227,7 +238,8 @@ export const TESTS = {
    3054000,
    8
   ],
-  "kz": null
+  "kz": null,
+  "type": "nipt"
  },
  "0026": {
   "name": {
@@ -248,7 +260,8 @@ export const TESTS = {
   "kz": [
    53400,
    7
-  ]
+  ],
+  "type": "nipt"
  },
  "0834": {
   "name": {
@@ -269,7 +282,8 @@ export const TESTS = {
   "kz": [
    43200,
    7
-  ]
+  ],
+  "type": "nipt"
  },
  "2368": {
   "name": {
@@ -290,7 +304,8 @@ export const TESTS = {
   "kz": [
    30000,
    7
-  ]
+  ],
+  "type": "genes"
  },
  "1438": {
   "name": {
@@ -308,7 +323,8 @@ export const TESTS = {
    4390000,
    8
   ],
-  "kz": null
+  "kz": null,
+  "type": "nipt"
  },
  "1724": {
   "name": {
@@ -326,7 +342,8 @@ export const TESTS = {
    6489000,
    8
   ],
-  "kz": null
+  "kz": null,
+  "type": "nipt"
  },
  "0016": {
   "name": {
@@ -347,7 +364,8 @@ export const TESTS = {
   "kz": [
    192000,
    12
-  ]
+  ],
+  "type": "nipt"
  },
  "0498": {
   "name": {
@@ -368,7 +386,8 @@ export const TESTS = {
   "kz": [
    282000,
    12
-  ]
+  ],
+  "type": "nipt"
  },
  "2789": {
   "name": {
@@ -386,7 +405,8 @@ export const TESTS = {
    7634000,
    8
   ],
-  "kz": null
+  "kz": null,
+  "type": "nipt"
  },
  "1416": {
   "name": {
@@ -407,7 +427,8 @@ export const TESTS = {
   "kz": [
    582000,
    21
-  ]
+  ],
+  "type": "nipt"
  },
  "0589": {
   "name": {
@@ -428,7 +449,8 @@ export const TESTS = {
   "kz": [
    111000,
    7
-  ]
+  ],
+  "type": "chrom"
  },
  "1947": {
   "name": {
@@ -449,7 +471,8 @@ export const TESTS = {
   "kz": [
    306000,
    25
-  ]
+  ],
+  "type": "exome"
  },
  "0013": {
   "name": {
@@ -470,7 +493,8 @@ export const TESTS = {
   "kz": [
    32400,
    21
-  ]
+  ],
+  "type": "chrom"
  },
  "0793": {
   "name": {
@@ -491,7 +515,8 @@ export const TESTS = {
   "kz": [
    48600,
    7
-  ]
+  ],
+  "type": "genes"
  },
  "1795": {
   "name": {
@@ -512,7 +537,8 @@ export const TESTS = {
   "kz": [
    138000,
    12
-  ]
+  ],
+  "type": "pgt"
  },
  "1889": {
   "name": {
@@ -533,7 +559,8 @@ export const TESTS = {
   "kz": [
    150600,
    14
-  ]
+  ],
+  "type": "pgt"
  },
  "2315": {
   "name": {
@@ -554,7 +581,8 @@ export const TESTS = {
   "kz": [
    210000,
    2
-  ]
+  ],
+  "type": "pgt"
  },
  "1892": {
   "name": {
@@ -575,7 +603,8 @@ export const TESTS = {
   "kz": [
    330000,
    14
-  ]
+  ],
+  "type": "other"
  },
  "1427": {
   "name": {
@@ -596,7 +625,8 @@ export const TESTS = {
   "kz": [
    150000,
    12
-  ]
+  ],
+  "type": "pgt"
  },
  "1453": {
   "name": {
@@ -617,7 +647,8 @@ export const TESTS = {
   "kz": [
    126000,
    30
-  ]
+  ],
+  "type": "pgt"
  },
  "1887": {
   "name": {
@@ -638,7 +669,8 @@ export const TESTS = {
   "kz": [
    150000,
    14
-  ]
+  ],
+  "type": "pgt"
  },
  "1353": {
   "name": {
@@ -659,7 +691,8 @@ export const TESTS = {
   "kz": [
    450000,
    90
-  ]
+  ],
+  "type": "exome"
  },
  "0001": {
   "name": {
@@ -680,7 +713,8 @@ export const TESTS = {
   "kz": [
    41400,
    10
-  ]
+  ],
+  "type": "genes"
  },
  "0023": {
   "name": {
@@ -701,7 +735,8 @@ export const TESTS = {
   "kz": [
    98400,
    5
-  ]
+  ],
+  "type": "genes"
  },
  "0682": {
   "name": {
@@ -722,7 +757,8 @@ export const TESTS = {
   "kz": [
    75000,
    12
-  ]
+  ],
+  "type": "chrom"
  },
  "1868": {
   "name": {
@@ -743,7 +779,8 @@ export const TESTS = {
   "kz": [
    90000,
    12
-  ]
+  ],
+  "type": "chrom"
  },
  "1487": {
   "name": {
@@ -764,7 +801,8 @@ export const TESTS = {
   "kz": [
    480000,
    90
-  ]
+  ],
+  "type": "exome"
  },
  "2363": {
   "name": {
@@ -785,7 +823,8 @@ export const TESTS = {
   "kz": [
    40800,
    21
-  ]
+  ],
+  "type": "chrom"
  },
  "0012": {
   "name": {
@@ -806,7 +845,8 @@ export const TESTS = {
   "kz": [
    91200,
    21
-  ]
+  ],
+  "type": "genes"
  },
  "0552": {
   "name": {
@@ -827,7 +867,8 @@ export const TESTS = {
   "kz": [
    120000,
    30
-  ]
+  ],
+  "type": "chrom"
  },
  "0224": {
   "name": {
@@ -848,7 +889,8 @@ export const TESTS = {
   "kz": [
    240000,
    60
-  ]
+  ],
+  "type": "exome"
  },
  "1304": {
   "name": {
@@ -869,7 +911,8 @@ export const TESTS = {
   "kz": [
    207000,
    30
-  ]
+  ],
+  "type": "chrom"
  },
  "0823": {
   "name": {
@@ -890,7 +933,8 @@ export const TESTS = {
   "kz": [
    210000,
    60
-  ]
+  ],
+  "type": "panels"
  },
  "0671": {
   "name": {
@@ -911,7 +955,8 @@ export const TESTS = {
   "kz": [
    210000,
    60
-  ]
+  ],
+  "type": "panels"
  },
  "0826": {
   "name": {
@@ -932,7 +977,8 @@ export const TESTS = {
   "kz": [
    210000,
    60
-  ]
+  ],
+  "type": "panels"
  },
  "1466": {
   "name": {
@@ -953,7 +999,8 @@ export const TESTS = {
   "kz": [
    210000,
    60
-  ]
+  ],
+  "type": "panels"
  },
  "0523": {
   "name": {
@@ -974,7 +1021,8 @@ export const TESTS = {
   "kz": [
    210000,
    60
-  ]
+  ],
+  "type": "panels"
  },
  "0824": {
   "name": {
@@ -995,7 +1043,8 @@ export const TESTS = {
   "kz": [
    210000,
    60
-  ]
+  ],
+  "type": "panels"
  },
  "0839": {
   "name": {
@@ -1016,7 +1065,8 @@ export const TESTS = {
   "kz": [
    210000,
    60
-  ]
+  ],
+  "type": "panels"
  },
  "0554": {
   "name": {
@@ -1037,7 +1087,8 @@ export const TESTS = {
   "kz": [
    246000,
    60
-  ]
+  ],
+  "type": "exome"
  },
  "0841": {
   "name": {
@@ -1058,7 +1109,8 @@ export const TESTS = {
   "kz": [
    600000,
    60
-  ]
+  ],
+  "type": "exome"
  },
  "1945": {
   "name": {
@@ -1079,7 +1131,8 @@ export const TESTS = {
   "kz": [
    270000,
    60
-  ]
+  ],
+  "type": "exome"
  },
  "0856": {
   "name": {
@@ -1100,7 +1153,8 @@ export const TESTS = {
   "kz": [
    570000,
    90
-  ]
+  ],
+  "type": "exome"
  },
  "1341": {
   "name": {
@@ -1121,7 +1175,8 @@ export const TESTS = {
   "kz": [
    1194000,
    90
-  ]
+  ],
+  "type": "exome"
  },
  "1893": {
   "name": {
@@ -1142,7 +1197,8 @@ export const TESTS = {
   "kz": [
    390000,
    60
-  ]
+  ],
+  "type": "exome"
  },
  "3212": {
   "name": {
@@ -1163,7 +1219,8 @@ export const TESTS = {
   "kz": [
    96000,
    25
-  ]
+  ],
+  "type": "newborn"
  },
  "3213": {
   "name": {
@@ -1184,7 +1241,8 @@ export const TESTS = {
   "kz": [
    180000,
    30
-  ]
+  ],
+  "type": "newborn"
  },
  "0005": {
   "name": {
@@ -1205,7 +1263,8 @@ export const TESTS = {
   "kz": [
    28200,
    5
-  ]
+  ],
+  "type": "genes"
  },
  "0559": {
   "name": {
@@ -1226,7 +1285,8 @@ export const TESTS = {
   "kz": [
    117000,
    20
-  ]
+  ],
+  "type": "genes"
  },
  "0788": {
   "name": {
@@ -1247,7 +1307,8 @@ export const TESTS = {
   "kz": [
    120000,
    20
-  ]
+  ],
+  "type": "panels"
  },
  "0262": {
   "name": {
@@ -1268,7 +1329,8 @@ export const TESTS = {
   "kz": [
    120000,
    20
-  ]
+  ],
+  "type": "panels"
  },
  "1974": {
   "name": {
@@ -1289,7 +1351,8 @@ export const TESTS = {
   "kz": [
    120000,
    20
-  ]
+  ],
+  "type": "panels"
  },
  "1975": {
   "name": {
@@ -1310,7 +1373,8 @@ export const TESTS = {
   "kz": [
    180000,
    30
-  ]
+  ],
+  "type": "panels"
  },
  "1973": {
   "name": {
@@ -1331,7 +1395,8 @@ export const TESTS = {
   "kz": [
    120000,
    30
-  ]
+  ],
+  "type": "panels"
  },
  "1978": {
   "name": {
@@ -1352,7 +1417,8 @@ export const TESTS = {
   "kz": [
    120000,
    20
-  ]
+  ],
+  "type": "panels"
  },
  "0829": {
   "name": {
@@ -1373,7 +1439,8 @@ export const TESTS = {
   "kz": [
    210000,
    30
-  ]
+  ],
+  "type": "panels"
  },
  "0787": {
   "name": {
@@ -1394,7 +1461,8 @@ export const TESTS = {
   "kz": [
    120000,
    30
-  ]
+  ],
+  "type": "panels"
  },
  "1979": {
   "name": {
@@ -1415,7 +1483,8 @@ export const TESTS = {
   "kz": [
    210000,
    30
-  ]
+  ],
+  "type": "panels"
  },
  "0006": {
   "name": {
@@ -1436,7 +1505,8 @@ export const TESTS = {
   "kz": [
    24000,
    7
-  ]
+  ],
+  "type": "pgx"
  },
  "0661": {
   "name": {
@@ -1457,7 +1527,8 @@ export const TESTS = {
   "kz": [
    26400,
    5
-  ]
+  ],
+  "type": "pgx"
  },
  "0660": {
   "name": {
@@ -1478,7 +1549,8 @@ export const TESTS = {
   "kz": [
    25800,
    5
-  ]
+  ],
+  "type": "pgx"
  },
  "0941": {
   "name": {
@@ -1499,7 +1571,8 @@ export const TESTS = {
   "kz": [
    50400,
    14
-  ]
+  ],
+  "type": "pgx"
  },
  "1117": {
   "name": {
@@ -1520,7 +1593,8 @@ export const TESTS = {
   "kz": [
    36000,
    14
-  ]
+  ],
+  "type": "pgx"
  },
  "1339": {
   "name": {
@@ -1541,7 +1615,8 @@ export const TESTS = {
   "kz": [
    34200,
    10
-  ]
+  ],
+  "type": "pgx"
  },
  "0705": {
   "name": {
@@ -1562,7 +1637,8 @@ export const TESTS = {
   "kz": [
    52800,
    3
-  ]
+  ],
+  "type": "kin"
  },
  "1733": {
   "name": {
@@ -1583,7 +1659,8 @@ export const TESTS = {
   "kz": [
    31800,
    3
-  ]
+  ],
+  "type": "kin"
  },
  "2276": {
   "name": {
@@ -1604,7 +1681,8 @@ export const TESTS = {
   "kz": [
    58800,
    3
-  ]
+  ],
+  "type": "kin"
  },
  "0697": {
   "name": {
@@ -1625,7 +1703,8 @@ export const TESTS = {
   "kz": [
    84000,
    5
-  ]
+  ],
+  "type": "kin"
  },
  "0753": {
   "name": {
@@ -1646,7 +1725,8 @@ export const TESTS = {
   "kz": [
    82800,
    5
-  ]
+  ],
+  "type": "kin"
  },
  "0693": {
   "name": {
@@ -1667,7 +1747,8 @@ export const TESTS = {
   "kz": [
    84000,
    5
-  ]
+  ],
+  "type": "kin"
  },
  "2287": {
   "name": {
@@ -1688,7 +1769,8 @@ export const TESTS = {
   "kz": [
    45600,
    3
-  ]
+  ],
+  "type": "kin"
  },
  "2268": {
   "name": {
@@ -1709,7 +1791,8 @@ export const TESTS = {
   "kz": [
    75000,
    5
-  ]
+  ],
+  "type": "kin"
  },
  "2269": {
   "name": {
@@ -1730,7 +1813,8 @@ export const TESTS = {
   "kz": [
    87000,
    5
-  ]
+  ],
+  "type": "kin"
  },
  "0036": {
   "name": {
@@ -1751,7 +1835,8 @@ export const TESTS = {
   "kz": [
    294000,
    10
-  ]
+  ],
+  "type": "kin"
  },
  "2288": {
   "name": {
@@ -1772,7 +1857,8 @@ export const TESTS = {
   "kz": [
    102000,
    5
-  ]
+  ],
+  "type": "kin"
  },
  "2271": {
   "name": {
@@ -1793,7 +1879,8 @@ export const TESTS = {
   "kz": [
    270000,
    5
-  ]
+  ],
+  "type": "kin"
  },
  "0881": {
   "name": {
@@ -1814,7 +1901,8 @@ export const TESTS = {
   "kz": [
    25800,
    7
-  ]
+  ],
+  "type": "genes"
  },
  "0894": {
   "name": {
@@ -1835,7 +1923,8 @@ export const TESTS = {
   "kz": [
    30000,
    14
-  ]
+  ],
+  "type": "genes"
  },
  "0655": {
   "name": {
@@ -1856,7 +1945,8 @@ export const TESTS = {
   "kz": [
    29400,
    20
-  ]
+  ],
+  "type": "genes"
  },
  "0900": {
   "name": {
@@ -1877,7 +1967,8 @@ export const TESTS = {
   "kz": [
    27000,
    14
-  ]
+  ],
+  "type": "genes"
  },
  "0003": {
   "name": {
@@ -1898,7 +1989,8 @@ export const TESTS = {
   "kz": [
    40200,
    7
-  ]
+  ],
+  "type": "genes"
  },
  "0002": {
   "name": {
@@ -1919,7 +2011,8 @@ export const TESTS = {
   "kz": [
    29400,
    5
-  ]
+  ],
+  "type": "genes"
  },
  "1192": {
   "name": {
@@ -1940,7 +2033,8 @@ export const TESTS = {
   "kz": [
    51000,
    10
-  ]
+  ],
+  "type": "genes"
  },
  "1198": {
   "name": {
@@ -1961,7 +2055,8 @@ export const TESTS = {
   "kz": [
    105000,
    18
-  ]
+  ],
+  "type": "other"
  },
  "3047": {
   "name": {
@@ -1982,6 +2077,7 @@ export const TESTS = {
   "kz": [
    210000,
    30
-  ]
+  ],
+  "type": "exome"
  }
 };

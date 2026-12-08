@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from catalog_spec import POPULAR, SITUATIONS  # noqa: E402
+from catalog_spec import POPULAR, SITUATIONS, TYPES  # noqa: E402
 
 LANGS = ("ru", "kk", "ky", "uz")
 DATA = ROOT / "data"
@@ -54,6 +54,16 @@ def main() -> None:
                 })
                 if sid not in t["sits"]:
                     t["sits"].append(sid)
+    type_of = {}
+    for tid, codes in TYPES.items():
+        for code in codes:
+            if code in type_of:
+                raise ValueError(f"{code} в двух типах: {type_of[code]}, {tid}")
+            type_of[code] = tid
+    if set(type_of) != set(tests):
+        raise ValueError(f"тип не задан: {sorted(set(tests) - set(type_of))}; лишние: {sorted(set(type_of) - set(tests))}")
+    for code, t in tests.items():
+        t["type"] = type_of[code]
     for code in POPULAR:
         if code not in tests:
             raise ValueError(f"популярный {code} не в каталоге")
@@ -67,6 +77,7 @@ def main() -> None:
           "// uz / kz: [цена, срок в рабочих днях]; null — нет в прайсе страны.\n"
           f"export const SITUATIONS = {json.dumps(sits, ensure_ascii=False)};\n"
           f"export const POPULAR = {json.dumps(POPULAR)};\n"
+          f"export const TYPES = {json.dumps(list(TYPES))};\n"
           f"export const TESTS = {json.dumps(tests, ensure_ascii=False, indent=1)};\n")
     (ROOT / "catalog-data.js").write_text(js)
     print(f"catalog-data.js: {len(tests)} исследований, {len(sits)} ситуаций")

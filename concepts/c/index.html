@@ -1,0 +1,702 @@
+<!--
+  © Варвара Юхина, дизайн-система сайта Геномед для Казахстана, Кыргызстана и Узбекистана (концепт C «Секвенс»).
+  Дата создания: 2026-12-13. Все права на макет и дизайн-систему принадлежат автору;
+  использование без письменного разрешения автора не допускается.
+-->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геномед — генетические исследования в Казахстане, Кыргызстане и Узбекистане</title>
+<meta name="description" content="Генетические исследования Геномед в Казахстане, Кыргызстане и Узбекистане: от НИПТ до полного генома.">
+<meta name="theme-color" content="#0B2236">
+<link rel="icon" href="../../img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --ground:#0B2236; --ground-2:#0E2A42; --ground-3:#081A2A;
+  --line:#22496A; --line-2:#3A6888; --tick:#2E5878;
+  --text:#EAF2F7; --text-2:#B4CADB;
+  --blue:#0093BA; --blue-t:#5CC6E6; --acc:#C8F169; --coral:#F08A6B; --pale:#E6F0F5;
+  --paper:#EEF4F8; --ink:#0B2236; --ink-2:#2B4E69; --rule:#B3C8D8;
+  --hdr:72px; --pad:clamp(16px,4vw,56px); --max:1440px;
+  --sans:'Geologica',system-ui,sans-serif; --mono:'Martian Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--hdr) + 16px);-webkit-text-size-adjust:100%;scrollbar-color:var(--line-2) var(--ground-3)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--ground);color:var(--text);font:400 1.125rem/1.55 var(--sans);font-kerning:normal;text-rendering:optimizeLegibility;overflow-x:clip}
+::selection{background:var(--acc);color:var(--ink)}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+svg{flex:none}
+.nw{white-space:nowrap}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:var(--ground);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:clamp(12px,1.4vw,24px);height:var(--hdr);max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.bar>*{flex:none}
+.logo{display:block;margin-right:auto;border-radius:6px}
+.logo svg{display:block;height:32px;width:auto}
+.nav{display:flex;gap:clamp(12px,1.25vw,20px)}
+.nav a{white-space:nowrap;text-decoration:none;padding:10px 2px;font-size:1rem;font-weight:450}
+.nav a:hover{color:var(--acc)}
+.cc{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px}
+.cc button{border:0;background:none;border-radius:999px;padding:8px 12px;min-height:40px;white-space:nowrap;cursor:pointer;font-size:1rem}
+.cc button:hover{background:var(--ground-2)}
+.cc button[aria-pressed=true]{background:var(--text);color:var(--ink);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:#D8F78E}
+.burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line-2);border-radius:12px;background:none;cursor:pointer}
+.burger .x{display:none}
+.burger[aria-expanded=true] .x{display:block}
+.burger[aria-expanded=true] .m{display:none}
+.hdr.compact .nav{display:none}
+.hdr.compact .burger{display:inline-flex}
+.hdr.tight .bar .cc{display:none}
+.hdr.tight .logo svg{height:28px}
+.panel{position:fixed;inset:calc(var(--hdr) + 1px) 0 0;background:var(--ground);overflow:auto;padding:24px var(--pad) 48px;border-top:1px solid var(--line)}
+.panel[hidden]{display:none}
+.panel ul{display:grid;border-top:1px solid var(--line)}
+.panel li a{display:block;padding:16px 0;font-size:1.375rem;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.panel .cc{margin-top:28px}
+.hdr:not(.tight) .panel .cc{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;display:flex;flex-direction:column;min-height:calc(100svh - var(--hdr));overflow:hidden;background:var(--ground)}
+.chrom{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-text{position:relative;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(48px,9vh,112px) var(--pad) 32px}
+.hero h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:.98;letter-spacing:-.035em;font-weight:650}
+.hero h1 span{display:block}
+.hero h1 .two{color:var(--acc)}
+.sub{margin-top:28px;max-width:44ch;font-size:clamp(1.125rem,1rem + .45vw,1.375rem);line-height:1.45;color:var(--text-2)}
+.hero-band{position:relative;margin-top:auto;height:clamp(250px,36svh,360px);flex:none}
+
+.cmd{display:flex;align-items:center;gap:14px;max-width:720px;margin-top:36px;min-height:66px;padding:8px 8px 8px 18px;background:var(--ground-3);border:1px solid var(--line-2);border-radius:14px}
+.cmd:focus-within{border-color:var(--acc)}
+.cmd-prompt{width:24px;height:24px;color:var(--acc)}
+.cmd-field{position:relative;flex:1;min-width:0;display:flex}
+.cmd input{flex:1;min-width:0;width:100%;height:48px;border:0;background:none;color:var(--text);font:400 1.0625rem var(--sans);caret-color:var(--acc);outline:none;padding:0}
+.cmd input::placeholder{color:var(--text-2);opacity:1}
+.cmd input::-webkit-search-cancel-button{-webkit-appearance:none}
+.cmd input:placeholder-shown:not(:focus){text-indent:20px}
+.caret{display:none;position:absolute;left:0;top:50%;width:10px;height:24px;margin-top:-12px;background:var(--acc);border-radius:1px;animation:blink 1.1s steps(1) infinite}
+.cmd input:placeholder-shown:not(:focus)+.caret{display:block}
+@keyframes blink{50%{opacity:0}}
+.cmd-go{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border-radius:10px;border:0;background:var(--text);color:var(--ink);font-weight:600;cursor:pointer}
+.cmd-go:hover{background:var(--acc)}
+.cmd-go .ico{width:20px;height:20px}
+
+/* ---------- lanes (sections) ---------- */
+.lane{position:relative;padding:clamp(64px,8vw,120px) 0}
+.lane::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:
+  repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 24px) left bottom/100% 8px no-repeat,
+  linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat}
+.lane--alt{background:var(--ground-2)}
+.lane--paper{background:var(--paper);color:var(--ink);--tick:#9DB6C8;--line:#9DB6C8;color-scheme:light}
+.lane h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.25rem);letter-spacing:-.03em}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.sec-lead{margin-top:16px;max-width:60ch;color:var(--text-2)}
+
+/* roles as channels */
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
+.ch{display:flex;flex-direction:column;padding:32px clamp(20px,2.6vw,40px) 0;border-left:1px solid var(--line)}
+.ch:first-child{border-left:0;padding-left:0}
+.ch:last-child{padding-right:0}
+.ch-trace{display:block;width:100%;height:56px;margin-bottom:24px;color:var(--c)}
+.ch-trace path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.ch h3{font-size:clamp(1.5rem,1.2rem + .9vw,2rem)}
+.ch p{margin-top:12px;max-width:34ch}
+.acts{margin-top:auto;padding-top:28px}
+.act{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:500}
+.act--main{color:var(--acc)}
+.act .ico{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.act:hover .ico{transform:translateX(5px)}
+.act:hover span{text-decoration:underline}
+
+/* steps as a read */
+.bp{font-size:1.125rem;color:var(--text-2);white-space:nowrap}
+.bp .mono{font-size:1.375rem;color:var(--acc);font-weight:500}
+.read{position:relative;margin-top:56px}
+.read ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(16px,2vw,32px)}
+.read::before,.read .fill{content:"";position:absolute;left:0;right:0;top:44px;height:2px;background:var(--line-2)}
+.read .fill{background:var(--acc);transform-origin:0 50%}
+.read .ticks{position:absolute;left:0;right:0;top:34px;height:8px;background:linear-gradient(90deg,var(--tick) 0 1px,transparent 1px) 0 0/2% 100% repeat-x}
+.read .end{position:absolute;right:0;top:0;font-size:1rem;color:var(--text-2)}
+.read li{position:relative;padding-top:76px}
+.read .pos{position:absolute;top:0;left:0;font-size:1rem;color:var(--text-2)}
+.read .node{position:absolute;top:36px;left:-1px;width:18px;height:18px;margin-left:-8px;border-radius:50%;background:var(--ground-2);border:2px solid var(--acc)}
+.read li:first-child .node{margin-left:0;left:0}
+.read .node::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc)}
+.read .n{display:block;font-size:1.25rem;color:var(--acc);font-weight:500;margin-bottom:12px}
+.read h3{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem)}
+.read p{margin-top:10px;color:var(--text-2)}
+.read.armed .fill{transform:scaleX(0)}
+.read.armed .node::after{transform:scale(0)}
+.read.armed .node{border-color:var(--line-2)}
+.read.armed.go .fill{transform:none;transition:transform 2.4s linear}
+.read.armed.go .node::after{transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .48s)}
+.read.armed.go .node{border-color:var(--acc);transition:border-color .1s calc(var(--i) * .48s)}
+
+/* directions as lanes */
+.lanes{margin-top:40px;border-bottom:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 176px 28px;align-items:center;gap:20px clamp(20px,3vw,48px);padding:26px 12px;border-top:1px solid var(--line);text-decoration:none;transition:background-color .2s}
+.ln h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.625rem)}
+.ln p{color:var(--text-2)}
+.sig{display:block;width:176px;height:48px}
+.sig path{fill:none;stroke-width:1.6;stroke-linejoin:round}
+.ln .ico{color:var(--acc);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ln:hover{background:#10304B}
+.ln:hover .ico{transform:translateX(5px)}
+.ln:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+
+/* popular tests read-out on paper */
+.lane--paper .sec-lead{color:var(--ink-2)}
+.cc--paper{border-color:#6F8EA6}
+.cc--paper button{color:var(--ink)}
+.cc--paper button:hover{background:#DCE8F0}
+.cc--paper button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lane--paper :focus-visible{outline-color:var(--ink)}
+.readout{width:100%;margin-top:40px;border-collapse:collapse}
+.readout th{padding:0 20px 14px 0;text-align:left;font-weight:400;color:var(--ink-2);border-bottom:2px solid var(--ink);white-space:nowrap}
+.readout td{padding:24px 20px 24px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.readout th:last-child,.readout td:last-child{padding-right:0;text-align:right}
+.readout tbody tr{transition:background-color .2s}
+.readout tbody tr:hover{background:#E1EBF2}
+.readout .code{font-size:1.0625rem;width:8ch}
+.readout .lbl{display:none}
+.readout .name a{font-size:1.1875rem;font-weight:500;text-decoration:none}
+.readout .name a:hover{text-decoration:underline}
+.readout .dir{display:block;margin-top:4px;color:var(--ink-2)}
+.readout .days{white-space:nowrap}
+.readout .days .mono{font-size:1.0625rem}
+.readout .price{white-space:nowrap}
+.readout .price .mono{display:inline-block;font-size:1.3125rem;font-weight:600;word-spacing:-.4em}
+.readout .cur{font-weight:500;font-size:1.25rem}
+.after{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:28px}
+.after p{color:var(--ink-2);max-width:62ch}
+.link{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:600;text-decoration:none}
+.link:hover span{text-decoration:underline}
+
+/* offices */
+.offices{margin-top:40px;border-top:1px solid var(--line)}
+.office{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,1fr);gap:16px clamp(20px,3vw,48px);padding:36px 0;border-bottom:1px solid var(--line)}
+.office h3{font-size:clamp(2rem,1.4rem + 2vw,3rem);letter-spacing:-.03em}
+.office .country{margin-top:6px;color:var(--text-2)}
+.office .addr p+p{margin-top:8px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.tel{display:inline-block;font-size:1.25rem;font-weight:500;text-decoration:none;padding:4px 0;word-spacing:-.3em}
+.tel:hover{color:var(--acc);text-decoration:underline}
+.office .ent{margin-top:8px;color:var(--text-2)}
+
+/* footer */
+.foot{position:relative;background:var(--ground-3);padding:64px 0 48px;border-top:1px solid var(--line)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px}
+.foot .logo{margin-right:0}
+.foot nav ul{display:flex;flex-wrap:wrap;gap:8px 28px}
+.foot nav a{display:inline-block;padding:8px 0;text-decoration:none}
+.foot nav a:hover{color:var(--acc);text-decoration:underline}
+.ents{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px 56px;margin-top:40px;color:var(--text-2)}
+.disc{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);font-size:clamp(1.25rem,1rem + 1vw,1.75rem);font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.copy{margin-top:24px;color:var(--text-2)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1040px){
+  .ln{grid-template-columns:minmax(0,1fr) 176px 28px}
+  .ln p{grid-column:1/2;grid-row:2}
+  .ln .sig{grid-row:1/3;grid-column:2}
+  .ln .ico{grid-row:1/3;grid-column:3}
+}
+@media (max-width:900px){
+  .channels{grid-template-columns:1fr;border-top:0}
+  .ch{padding:28px 0 8px;border-left:0;border-top:1px solid var(--line)}
+  .ch p{max-width:60ch}
+  .read{margin-top:40px}
+  .read ol{grid-template-columns:1fr;gap:0}
+  .read::before,.read .fill{left:8px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+  .read .fill{transform-origin:50% 0}
+  .read.armed .fill{transform:scaleY(0)}
+  .read .ticks,.read .end,.read .pos{display:none}
+  .read li{padding:0 0 36px 48px}
+  .read li:last-child{padding-bottom:0}
+  .read .node,.read li:first-child .node{top:2px;left:0;margin-left:0}
+  .office{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--hdr:64px}
+  body{font-size:1.0625rem}
+  .ln{grid-template-columns:minmax(0,1fr) 28px;padding:22px 4px}
+  .ln p{grid-column:1/-1;grid-row:2}
+  .ln .sig{grid-column:1/-1;grid-row:3;width:100%;max-width:300px}
+  .ln .ico{grid-row:1;grid-column:2}
+  .readout thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .readout,.readout tbody{display:block}
+  .readout tr{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding:20px 0;border-bottom:1px solid var(--rule)}
+  .readout td,.readout td:last-child{display:block;padding:0;border:0;text-align:left}
+  .readout .lbl{display:inline}
+  .readout .name{grid-column:1/-1;grid-row:2}
+  .readout .price{grid-column:1/-1;grid-row:3}
+  .readout .days{grid-column:2;grid-row:1;text-align:right}
+  .ents{grid-template-columns:1fr}
+  .cmd{gap:10px;padding-left:14px}
+  .cmd-go .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cmd-go{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .caret{animation:none}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="1.3103 1.3 283.6897 65.4">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#EAF2F7" d="M53.4 13.8 A28 28 0 1 0 53.4 54.2" stroke-width="7.4"/>
+      <path stroke="#1C9E9A" d="M30.2 23.5H39.8 M30.2 44.5H39.8" stroke-width="2.1"/>
+      <path stroke="#1C9E9A" d="M26.5 15.4C26.5 24 29 29 35 34S43.5 44 43.5 52.6" stroke-width="3.4"/>
+      <path stroke="#1C9E9A" d="M43.5 15.4C43.5 23 41.7 26.6 38.6 30.4 M31.4 37.6C28.3 41.4 26.5 45 26.5 52.6" stroke-width="3.4"/>
+    </g>
+    <path fill="#EAF2F7" d="M87.7347 38.2248H95.4626Q95.0952 39.4727 94.4538 40.5507Q93.8123 41.6288 92.8849 42.43Q91.9576 43.2312 90.6797 43.6724Q89.4018 44.1136 87.8023 44.1136Q85.2571 44.1136 83.2715 42.8734Q81.2859 41.6331 80.1459 39.352Q79.0059 37.0709 79.0059 34Q79.0059 30.8848 80.1935 28.6904Q81.3811 26.496 83.3785 25.3202Q85.376 24.1445 87.8023 24.1445Q90.3546 24.1445 92.0495 25.3717Q93.7444 26.599 94.7348 28.4853L100.6348 25.0945Q99.291 22.9245 97.4437 21.2953Q95.5963 19.6661 93.2047 18.7326Q90.813 17.799 87.8023 17.799Q84.4139 17.799 81.5341 18.9468Q78.6543 20.0945 76.5162 22.2295Q74.378 24.3644 73.189 27.3518Q72 30.3392 72 34Q72 37.6608 73.1533 40.6869Q74.3066 43.713 76.3972 45.8996Q78.4877 48.0861 81.3319 49.2726Q84.176 50.4591 87.5644 50.4591Q91.1875 50.4591 93.989 49.0623Q96.7905 47.6656 98.6651 45.2005Q100.5396 42.7354 101.4259 39.5121Q102.3122 36.2887 102.1218 32.617H87.7347ZM111.3729 49.5H125.7848V43.505H111.3729ZM111.3729 24.495H125.7848V18.5H111.3729ZM111.3729 36.1206H124.9683V30.2547H111.3729ZM106.9555 18.5V49.5H113.4003V18.5ZM150.6384 18.5V36.3072L130.7848 16.95V49.5H137.2296V31.6928L157.0832 51.05V18.5ZM168.5604 34Q168.5604 31.1984 169.6001 29.0592Q170.6398 26.9201 172.4945 25.7001Q174.3492 24.4801 176.8096 24.4801Q179.3583 24.4801 181.1926 25.7001Q183.0269 26.9201 184.0428 29.0592Q185.0587 31.1984 185.0587 34Q185.0587 36.7758 184.019 38.9279Q182.9794 41.0799 181.1332 42.2999Q179.287 43.5199 176.8096 43.5199Q174.3492 43.5199 172.4945 42.2999Q170.6398 41.0799 169.6001 38.9279Q168.5604 36.7758 168.5604 34ZM161.4832 34Q161.4832 37.5722 162.6127 40.5854Q163.7422 43.5986 165.7971 45.811Q167.8519 48.0234 170.6604 49.2412Q173.4688 50.4591 176.8096 50.4591Q180.1674 50.4591 182.9673 49.2412Q185.7672 48.0234 187.8221 45.811Q189.877 43.5986 191.0065 40.5854Q192.136 37.5722 192.136 34Q192.136 30.4093 190.9946 27.4441Q189.8532 24.4788 187.7745 22.3181Q185.6958 20.1573 182.9078 18.9782Q180.1198 17.799 176.8096 17.799Q173.564 17.799 170.7674 18.9782Q167.9709 20.1573 165.8922 22.3181Q163.8136 24.4788 162.6484 27.4441Q161.4832 30.4093 161.4832 34ZM205.3179 33.3797 213.2225 46.6214 221.1271 33.3797 222.8693 49.5H229.909L225.3679 16.95L213.2225 36.0731L201.0771 16.95L196.536 49.5H203.5757ZM239.3265 49.5H253.7384V43.505H239.3265ZM239.3265 24.495H253.7384V18.5H239.3265ZM239.3265 36.1206H252.9218V30.2547H239.3265ZM234.909 18.5V49.5H241.3538V18.5ZM258.6384 18.5V49.5H265.5353V18.5ZM268.7587 49.5Q273.399 49.5 276.8266 47.6031Q280.2542 45.7061 282.1271 42.2297Q284 38.7532 284 34Q284 29.2209 282.1271 25.7574Q280.2542 22.2939 276.8266 20.3969Q273.399 18.5 268.7587 18.5H263.0558V24.9745H268.5208Q270.2157 24.9745 271.7641 25.4454Q273.3125 25.9162 274.5035 26.9665Q275.6944 28.0169 276.3869 29.7481Q277.0793 31.4793 277.0793 34Q277.0793 36.5207 276.3869 38.2519Q275.6944 39.9831 274.5035 41.0335Q273.3125 42.0838 271.7641 42.5546Q270.2157 43.0255 268.5208 43.0255H263.0558V49.5Z"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Геномед, на главную"><svg viewBox="1.3103 1.3 283.6897 65.4" aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="../../catalog.html">Исследования</a>
+      <a href="#start">Пациентам</a>
+      <a href="#start">Врачам</a>
+      <a href="#start">Клиникам</a>
+      <a href="#how">О компании</a>
+      <a href="#offices">Контакты</a>
+    </nav>
+    <div class="cc" role="group" aria-label="Страна для цен">
+      <button type="button" data-cc="kz" aria-pressed="true">Казахстан · ₸</button>
+      <button type="button" data-cc="uz" aria-pressed="false">Узбекистан · сум</button>
+    </div>
+    <a class="btn" href="#offices">Записаться</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+      <svg class="ico m" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="ico x" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="panel" id="menu" hidden>
+    <nav aria-label="Меню">
+      <ul>
+        <li><a href="../../catalog.html">Исследования</a></li>
+        <li><a href="#start">Пациентам</a></li>
+        <li><a href="#start">Врачам</a></li>
+        <li><a href="#start">Клиникам</a></li>
+        <li><a href="#how">О компании</a></li>
+        <li><a href="#offices">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="cc" role="group" aria-label="Страна для цен">
+      <button type="button" data-cc="kz" aria-pressed="true">Казахстан · ₸</button>
+      <button type="button" data-cc="uz" aria-pressed="false">Узбекистан · сум</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <canvas class="chrom" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1 id="hero-h"><span>Ваша ДНК.</span> <span class="two">Наша экспертиза.</span></h1>
+      <p class="sub">Генетические исследования Геномед в&nbsp;Казахстане, Кыргызстане и&nbsp;Узбекистане: от&nbsp;НИПТ до&nbsp;полного генома.</p>
+      <form class="cmd" role="search" action="../../catalog.html" method="get">
+        <svg class="ico cmd-prompt" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <label class="vh" for="q">Поиск исследований</label>
+        <span class="cmd-field">
+          <input id="q" name="q" type="search" placeholder="НИПТ, ПГТ, BRCA, экзом…" autocomplete="off" enterkeyhint="search">
+          <span class="caret" aria-hidden="true"></span>
+        </span>
+        <button class="cmd-go" type="submit"><span class="t">Найти</span><svg class="ico" aria-hidden="true"><use href="#i-enter"/></svg></button>
+      </form>
+    </div>
+    <div class="hero-band" aria-hidden="true"></div>
+  </section>
+
+  <section class="lane" id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <h2 id="start-h">С чего начать</h2>
+      <div class="channels">
+        <article class="ch" style="--c:var(--acc)">
+          <svg class="ch-trace" data-ch="1" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <h3>Я пациент</h3>
+          <p>Подберём исследование под вашу ситуацию и&nbsp;объясним результат.</p>
+          <ul class="acts">
+            <li><a class="act act--main" href="../../catalog.html"><span>Подобрать исследование</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="act" href="#offices"><span>Записаться к&nbsp;генетику</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="ch" style="--c:var(--blue)">
+          <svg class="ch-trace" data-ch="2" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <h3>Я врач</h3>
+          <p>Как направить пациента, требования к&nbsp;образцу, сроки и&nbsp;цены.</p>
+          <ul class="acts">
+            <li><a class="act act--main" href="#offices"><span>Направить пациента</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="act" href="#offices"><span>Требования к&nbsp;образцам</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="ch" style="--c:var(--coral)">
+          <svg class="ch-trace" data-ch="3" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <h3>Клиника или организация</h3>
+          <p>Подключим генетические исследования в&nbsp;вашей клинике или программе.</p>
+          <ul class="acts">
+            <li><a class="act act--main" href="#offices"><span>Стать партнёром</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="act" href="#offices"><span>Связаться с&nbsp;нами</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lane lane--alt" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-h">От анализа к&nbsp;ответу</h2>
+        <p class="bp" aria-hidden="true"><span class="mono" data-bp>1000</span> п.&nbsp;н. прочитано</p>
+      </div>
+      <div class="read" data-read>
+        <span class="ticks" aria-hidden="true"></span>
+        <span class="fill" aria-hidden="true"></span>
+        <span class="end mono" aria-hidden="true">1000</span>
+        <ol>
+        <li style="--i:0"><span class="pos mono" aria-hidden="true">0</span><span class="node" aria-hidden="true"></span><span class="n mono">1</span><h3>Выбор исследования</h3><p>В&nbsp;каталоге или вместе с&nbsp;лечащим врачом.</p></li>
+        <li style="--i:1"><span class="pos mono" aria-hidden="true">200</span><span class="node" aria-hidden="true"></span><span class="n mono">2</span><h3>Сдача биоматериала</h3><p>Кровь, мазок со&nbsp;щеки или другой образец — зависит от&nbsp;исследования.</p></li>
+        <li style="--i:2"><span class="pos mono" aria-hidden="true">400</span><span class="node" aria-hidden="true"></span><span class="n mono">3</span><h3>Исследование</h3><p>Образец исследуют в&nbsp;лаборатории Геномед.</p></li>
+        <li style="--i:3"><span class="pos mono" aria-hidden="true">600</span><span class="node" aria-hidden="true"></span><span class="n mono">4</span><h3>Заключение</h3><p>Результат с&nbsp;расшифровкой.</p></li>
+        <li style="--i:4"><span class="pos mono" aria-hidden="true">800</span><span class="node" aria-hidden="true"></span><span class="n mono">5</span><h3>Консультация генетика</h3><p>Результат можно обсудить с&nbsp;врачом-генетиком.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="lane" id="directions" aria-labelledby="dir-h">
+    <div class="wrap">
+      <h2 id="dir-h">Направления</h2>
+      <ul class="lanes">
+        <li><a class="ln" href="../../catalog.html"><h3>Репродуктивная генетика</h3><p>Обследование пары, носительство, <span class="nw">ПГТ-А</span> и&nbsp;<span class="nw">ПГТ-М</span> при ЭКО</p><svg class="sig" data-seed="11" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Пренатальная диагностика</h3><p>НИПТ и&nbsp;диагностика хромосомных нарушений у&nbsp;плода</p><svg class="sig" data-seed="23" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Онкогенетика</h3><p>Наследственный риск рака, гены BRCA1 и&nbsp;BRCA2, онкопанели</p><svg class="sig" data-seed="37" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Наследственные заболевания</h3><p>Поиск генетической причины болезни: панели, кариотип, хромосомный микроматричный анализ</p><svg class="sig" data-seed="41" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Молекулярная диагностика</h3><p>Точечные тесты, фармакогенетика, установление родства</p><svg class="sig" data-seed="53" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Геномное секвенирование</h3><p>Экзом и&nbsp;геном с&nbsp;интерпретацией</p><svg class="sig" data-seed="67" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lane lane--paper" id="tests" aria-labelledby="tests-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="tests-h">Популярные исследования</h2>
+        <div class="cc cc--paper" role="group" aria-label="Страна для цен">
+          <button type="button" data-cc="kz" aria-pressed="true">Казахстан · ₸</button>
+          <button type="button" data-cc="uz" aria-pressed="false">Узбекистан · сум</button>
+        </div>
+      </div>
+      <table class="readout">
+        <caption class="vh">Популярные исследования: код, название, срок и&nbsp;цена</caption>
+        <thead><tr><th scope="col">Код</th><th scope="col">Исследование</th><th scope="col">Срок</th><th scope="col">Цена</th></tr></thead>
+        <tbody>
+          <tr><td class="code"><span class="lbl">Код </span><span class="mono">0016</span></td><td class="name"><a href="../../catalog.html#t-0016">НИПТ Panorama (Natera, США), базовая панель 22q</a><span class="dir">Пренатальная диагностика</span></td><td class="days"><span class="mono">12</span> раб.&nbsp;дн.</td><td class="price"><span class="mono" data-kzt="192000" data-uzs="6108000">192&nbsp;000</span>&nbsp;<span class="cur">₸</span></td></tr>
+          <tr><td class="code"><span class="lbl">Код </span><span class="mono">1795</span></td><td class="name"><a href="../../catalog.html#t-1795">Преимплантационное генетическое тестирование <span class="nw">ПГТ-А</span> «Базис»</a><span class="dir">Репродуктивная генетика</span></td><td class="days"><span class="mono">12</span> раб.&nbsp;дн.</td><td class="price"><span class="mono" data-kzt="138000" data-uzs="4390000">138&nbsp;000</span>&nbsp;<span class="cur">₸</span></td></tr>
+          <tr><td class="code"><span class="lbl">Код </span><span class="mono">0554</span></td><td class="name"><a href="../../catalog.html#t-0554">Полное секвенирование экзома</a><span class="dir">Геномное секвенирование</span></td><td class="days"><span class="mono">60</span> раб.&nbsp;дн.</td><td class="price"><span class="mono" data-kzt="246000" data-uzs="7825000">246&nbsp;000</span>&nbsp;<span class="cur">₸</span></td></tr>
+          <tr><td class="code"><span class="lbl">Код </span><span class="mono">0005</span></td><td class="name"><a href="../../catalog.html#t-0005">Определение 8&nbsp;частых мутаций в&nbsp;генах BRCA1 и&nbsp;BRCA2</a><span class="dir">Онкогенетика</span></td><td class="days"><span class="mono">5</span> раб.&nbsp;дн.</td><td class="price"><span class="mono" data-kzt="28200" data-uzs="897000">28&nbsp;200</span>&nbsp;<span class="cur">₸</span></td></tr>
+          <tr><td class="code"><span class="lbl">Код </span><span class="mono">0705</span></td><td class="name"><a href="../../catalog.html#t-0705">Тест на&nbsp;отцовство или материнство, информационный (2&nbsp;участника)</a><span class="dir">Молекулярная диагностика</span></td><td class="days"><span class="mono">3</span> раб.&nbsp;дн.</td><td class="price"><span class="mono" data-kzt="52800" data-uzs="1680000">52&nbsp;800</span>&nbsp;<span class="cur">₸</span></td></tr>
+        </tbody>
+      </table>
+      <div class="after">
+        <p>Срок указан в&nbsp;рабочих днях. Цены на&nbsp;08.12.2026, в&nbsp;сумах — с&nbsp;НДС 12&nbsp;%.</p>
+        <a class="link" href="../../catalog.html"><span>Весь каталог</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lane lane--alt" id="offices" aria-labelledby="off-h">
+    <div class="wrap">
+      <h2 id="off-h">Офисы</h2>
+      <ul class="offices">
+        <li class="office">
+          <div><h3>Ташкент</h3><p class="country">Узбекистан</p></div>
+          <div class="addr"><p>ул.&nbsp;Ракатбоши, 29/31 (на&nbsp;территории SwissLab)</p><p>Пн–Сб 07:00–16:00, Вс 07:00–15:00</p></div>
+          <div><a class="tel mono" href="tel:+998884101075">+998 88 410 10 75</a><p class="ent">ООО «Genomed MGC»</p></div>
+        </li>
+        <li class="office">
+          <div><h3>Алматы</h3><p class="country">Казахстан</p></div>
+          <div class="addr"><p>ул.&nbsp;Кашгарская, 69/102</p></div>
+          <div><a class="tel mono" href="tel:+77273123162">+7 727 312-31-62</a><p class="ent">ТОО «Genomed (Геномед)»</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="logo" href="#top" aria-label="Геномед, наверх"><svg viewBox="1.3103 1.3 283.6897 65.4" aria-hidden="true"><use href="#logo"/></svg></a>
+      <nav aria-label="Меню в подвале">
+        <ul>
+          <li><a href="../../catalog.html">Исследования</a></li>
+          <li><a href="#start">Пациентам</a></li>
+          <li><a href="#start">Врачам</a></li>
+          <li><a href="#start">Клиникам</a></li>
+          <li><a href="#how">О компании</a></li>
+          <li><a href="#offices">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="ents">
+      <p>ООО «Genomed MGC» — Узбекистан</p>
+      <p>ТОО «Genomed (Геномед)» — Казахстан</p>
+    </div>
+    <p class="disc">Имеются противопоказания, необходима консультация специалиста.</p>
+    <p class="copy">© 2026 Геномед</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* deterministic hash -> [0,1): same sequence on every load */
+  const rnd = (i, k) => {
+    let h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(k + 1, 0xc2b2ae35);
+    h ^= h >>> 16; h = Math.imul(h, 0x7feb352d); h ^= h >>> 15; h = Math.imul(h, 0x846ca68b); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+  const B = 'ACGT';
+  const COL = { A: '#C8F169', C: '#0093BA', G: '#E6F0F5', T: '#F08A6B' };
+  const TXT = { A: '#C8F169', C: '#5CC6E6', G: '#E6F0F5', T: '#F08A6B' };
+  const ORDER = ['G', 'C', 'T', 'A']; // chartreuse A drawn last = active trace on top
+  const gauss = (d, s) => Math.exp(-d * d / (2 * s * s));
+
+  /* ---------- header: fit check, burger ---------- */
+  const hdr = $('.hdr'), bar = $('.bar'), burger = $('.burger'), panel = $('#menu');
+  const fit = () => {
+    hdr.classList.remove('compact', 'tight');
+    if (bar.scrollWidth > bar.clientWidth) hdr.classList.add('compact');
+    if (bar.scrollWidth > bar.clientWidth) hdr.classList.add('tight');
+    if (!hdr.classList.contains('compact') && !panel.hidden) setMenu(false);
+  };
+  const setMenu = (open) => {
+    panel.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) $('a', panel).focus();
+  };
+  burger.addEventListener('click', () => setMenu(panel.hidden));
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { setMenu(false); burger.focus(); } });
+  addEventListener('resize', fit);
+  fit();
+  document.fonts.ready.then(fit);
+
+  /* ---------- country / prices ---------- */
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const setCountry = (cc, animate) => {
+    $$('[data-cc]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cc === cc)));
+    $$('[data-kzt]').forEach((el) => {
+      el.textContent = fmt(cc === 'uz' ? el.dataset.uzs : el.dataset.kzt);
+      if (animate && !reduce.matches) el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    $$('.cur').forEach((el) => { el.textContent = cc === 'uz' ? 'сум' : '₸'; });
+    try { localStorage.setItem('gm-cc', cc); } catch (e) { /* storage blocked: choice simply is not remembered */ }
+  };
+  $$('[data-cc]').forEach((b) => b.addEventListener('click', () => setCountry(b.dataset.cc, true)));
+  let saved = null;
+  try { saved = localStorage.getItem('gm-cc'); } catch (e) { /* storage blocked */ }
+  if (saved === 'uz') setCountry('uz', false);
+
+  /* ---------- static mini-traces ---------- */
+  const tracePath = (peaks, w, h, b) => {
+    const base = h - 3, amp = h - 6;
+    let d = '';
+    for (let x = 0; x <= w; x += 2) {
+      let v = 0;
+      for (const p of peaks) if (p.b === b) v += p.h * gauss(x - p.x, p.s);
+      d += (x ? 'L' : 'M') + x + ' ' + (base - v * amp).toFixed(1);
+    }
+    return d;
+  };
+  $$('.ch-trace').forEach((svg) => {
+    const k = +svg.dataset.ch, n = 7, w = 360, S = w / n;
+    const peaks = Array.from({ length: n }, (_, i) => ({ b: 'A', x: S * (i + .5), h: .35 + .65 * rnd(k * 131 + i, 1), s: S * .22 }));
+    svg.innerHTML = `<path d="${tracePath(peaks, w, 56, 'A')}" vector-effect="non-scaling-stroke"/>`;
+  });
+  $$('.sig').forEach((svg) => {
+    const k = +svg.dataset.seed, n = 8, w = 176, S = w / n;
+    const peaks = Array.from({ length: n }, (_, i) => ({ b: B[rnd(k * 97 + i, 0) * 4 | 0], x: S * (i + .5), h: .4 + .6 * rnd(k * 97 + i, 1), s: S * .3 }));
+    svg.innerHTML = ORDER.map((b) => `<path stroke="${COL[b]}" d="${tracePath(peaks, w, 48, b)}"/>`).join('');
+  });
+
+  /* ---------- steps: progress read ---------- */
+  const read = $('[data-read]'), bp = $('[data-bp]');
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    read.classList.add('armed');
+    bp.textContent = '0000';
+    new IntersectionObserver((es, o) => {
+      if (!es[0].isIntersecting) return;
+      o.disconnect();
+      read.classList.add('go');
+      const t0 = performance.now();
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / 2400);
+        bp.textContent = String(Math.round(p * 1000)).padStart(4, '0');
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: .45 }).observe(read);
+  }
+
+  /* ---------- hero chromatogram ---------- */
+  const hero = $('.hero'), cv = $('.chrom'), band = $('.hero-band');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, S = 28, y0 = 0, bh = 0, cxMax = 0, head = 0, pos = 0, raf = 0, last = 0, onScreen = true;
+
+  const peak = (i) => {
+    const bi = rnd(i, 0) * 4 | 0;
+    return { i, b: B[bi], x: (i + .5 + (rnd(i, 2) - .5) * .16) * S, h: .5 + .5 * rnd(i, 1), s: S * (.26 + .06 * rnd(i, 3)),
+      mb: B[(bi + 1 + (rnd(i, 4) * 3 | 0)) % 4], mh: .03 + .09 * rnd(i, 5) };
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    const nY = y0 + 22, lY = y0 + 60, pTop = y0 + 80, base = y0 + bh - 18, amp = base - pTop;
+    const X0 = pos * S, i0 = Math.floor(X0 / S) - 3, i1 = Math.floor((X0 + head) / S) + 3;
+    const P = [];
+    for (let i = i0; i <= i1; i++) P.push(peak(i));
+    const val = (X, b) => {
+      const k = Math.floor(X / S);
+      let v = 0;
+      for (let i = k - 2; i <= k + 2; i++) {
+        const p = P[i - i0];
+        if (!p) continue;
+        if (p.b === b) v += p.h * gauss(X - p.x, p.s);
+        if (p.mb === b) v += p.mh * gauss(X - p.x - S * .1, p.s);
+      }
+      return v;
+    };
+
+    // baseline: solid where read, dashed ahead of the cursor
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#2E5878';
+    ctx.beginPath(); ctx.moveTo(0, base + .5); ctx.lineTo(head, base + .5); ctx.stroke();
+    ctx.setLineDash([3, 6]);
+    ctx.beginPath(); ctx.moveTo(head, base + .5); ctx.lineTo(W, base + .5); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // four traces
+    ctx.lineWidth = W < 700 ? 1.75 : 2.1;
+    ctx.lineJoin = 'round';
+    for (const b of ORDER) {
+      ctx.strokeStyle = COL[b];
+      ctx.beginPath();
+      for (let x = 0; x <= head; x += 2) {
+        const y = base - val(X0 + x, b) * amp;
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // base calls and positions for the part already read
+    ctx.textAlign = 'center';
+    let lastCall = null;
+    for (const p of P) {
+      const sx = p.x - X0;
+      if (sx < -S || sx > head - 3) continue;
+      ctx.font = '500 18px "Martian Mono", monospace';
+      ctx.fillStyle = TXT[p.b];
+      ctx.fillText(p.b, sx, lY);
+      lastCall = { sx, b: p.b };
+      if (p.i >= 0 && (p.i + 1) % 10 === 0) {
+        ctx.font = '400 16px "Martian Mono", monospace';
+        ctx.fillStyle = '#B4CADB';
+        ctx.fillText(String(p.i + 1), sx, nY);
+        ctx.fillRect(sx - .5, nY + 8, 1, 7);
+      }
+    }
+    if (lastCall) {
+      ctx.fillStyle = COL.A;
+      ctx.fillRect(lastCall.sx - 12, lY - 20, 24, 28);
+      ctx.font = '600 18px "Martian Mono", monospace';
+      ctx.fillStyle = '#0B2236';
+      ctx.fillText(lastCall.b, lastCall.sx, lY);
+    }
+
+    // soft entry on the left edge
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    const g = ctx.createLinearGradient(0, 0, 96, 0);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, y0, 96, bh);
+    ctx.restore();
+
+    // cursor and pen tips
+    ctx.fillStyle = COL.A;
+    ctx.fillRect(head - .75, lY + 14, 1.5, base - lY - 8);
+    for (const b of ORDER) {
+      ctx.fillStyle = COL[b];
+      ctx.beginPath();
+      ctx.arc(head, base - val(X0 + head, b) * amp, 3.5, 0, 7);
+      ctx.fill();
+    }
+  };
+
+  const layout = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    y0 = band.offsetTop; bh = band.offsetHeight;
+    const s = Math.max(22, Math.min(30, W / 44));
+    S = s;
+    cxMax = Math.round(W * (W < 700 ? .82 : .78));
+    head = reduce.matches ? cxMax : head ? Math.min(head, cxMax) : Math.round(W * .06);
+    draw();
+  };
+
+  const frame = (t) => {
+    const dt = last ? Math.min(t - last, 50) / 1000 : 0;
+    last = t;
+    const v = 1.4 * S; // calm reading speed, px per second
+    if (head < cxMax) head = Math.min(cxMax, head + (v + 3.2 * v * (1 - head / cxMax)) * dt);
+    else pos += v * dt / S;
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const start = () => { if (!raf && onScreen && !reduce.matches) { last = 0; raf = requestAnimationFrame(frame); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+  if (reduce.matches) pos = 23;
+  new ResizeObserver(layout).observe(hero);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? start() : stop(); }).observe(hero);
+  reduce.addEventListener('change', () => { if (reduce.matches) { stop(); head = cxMax; draw(); } else start(); });
+  document.fonts.load('500 18px "Martian Mono"', 'ACGT0123456789').then(draw);
+})();
+</script>
+<script src="../../variant-switch.js" defer></script>
+</body>
+</html>

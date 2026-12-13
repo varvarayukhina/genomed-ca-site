@@ -1,6 +1,6 @@
 """Точечная карта одной страны с городом: img/map-<id>.svg (Natural Earth 50m).
 
-uv run --with shapely python -I tools/build_country_map.py NE50.geojson ISO LON LAT OUT.svg
+uv run --with shapely python -I tools/build_country_map.py NE50.geojson ISO LON LAT OUT.svg [NB_FILL NB_STROKE DOT]
 Печатает viewBox и положение города в % — для вёрстки (content.js → OFFICES).
 """
 import json
@@ -17,6 +17,7 @@ W, COLS, PAD, RATIO = 1000.0, 70, 0.06, 0.62   # ширина, точек по �
 
 def main() -> None:
     src, iso, lon, lat, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), Path(sys.argv[5])
+    nb_fill, nb_stroke, dot = (sys.argv[6:9] + ['#0D4748', '#175F5F', '#3CCFC0'][len(sys.argv[6:9]):])
     feats = json.loads(Path(src).read_text())["features"]
     country = next(shape(f["geometry"]) for f in feats if f["properties"]["ADM0_A3"] == iso)
     minx, miny, maxx, maxy = country.bounds
@@ -65,8 +66,8 @@ def main() -> None:
 
     sw = step * 0.56
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" aria-hidden="true">'
-           '<style>.nb{fill:#16306B;stroke:#22407F;stroke-width:2}'
-           f'.d{{fill:none;stroke:#5E7BD6;stroke-width:{sw:.1f};stroke-linecap:round}}</style>'
+           f'<style>.nb{{fill:{nb_fill};stroke:{nb_stroke};stroke-width:2}}'
+           f'.d{{fill:none;stroke:{dot};stroke-width:{sw:.1f};stroke-linecap:round}}</style>'
            f'<path class="nb" d="{"".join(nb)}"/><path class="d" d="{"".join(dots)}"/></svg>')
     out.write_text(svg)
     cx, cy = px(lon, lat)

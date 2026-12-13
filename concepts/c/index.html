@@ -113,8 +113,8 @@ svg{flex:none}
 .ch{display:flex;flex-direction:column;padding:32px clamp(20px,2.6vw,40px) 0;border-left:1px solid var(--line)}
 .ch:first-child{border-left:0;padding-left:0}
 .ch:last-child{padding-right:0}
-.ch-trace{display:block;width:100%;height:56px;margin-bottom:24px;color:var(--c)}
-.ch-trace path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.ch-trace{display:block;width:100%;height:112px;margin-bottom:28px;padding:16px 14px 12px;border:1px solid var(--line);border-radius:6px;background:var(--ground-3)}
+.ch-trace path{fill:none;stroke-width:2;stroke-linejoin:round}
 .ch h3{font-size:clamp(1.5rem,1.2rem + .9vw,2rem)}
 .ch p{margin-top:12px;max-width:34ch}
 .acts{margin-top:auto;padding-top:28px}
@@ -124,37 +124,34 @@ svg{flex:none}
 .act:hover .ico{transform:translateX(5px)}
 .act:hover span{text-decoration:underline}
 
-/* steps as a read */
-.bp{font-size:1.125rem;color:var(--text-2);white-space:nowrap}
-.bp .mono{font-size:1.375rem;color:var(--acc);font-weight:500}
-.read{position:relative;margin-top:56px}
-.read ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(16px,2vw,32px)}
-.read::before,.read .fill{content:"";position:absolute;left:0;right:0;top:44px;height:2px;background:var(--line-2)}
-.read .fill{background:var(--acc);transform-origin:0 50%}
-.read .ticks{position:absolute;left:0;right:0;top:34px;height:8px;background:linear-gradient(90deg,var(--tick) 0 1px,transparent 1px) 0 0/2% 100% repeat-x}
-.read .end{position:absolute;right:0;top:0;font-size:1rem;color:var(--text-2)}
-.read li{position:relative;padding-top:76px}
-.read .pos{position:absolute;top:0;left:0;font-size:1rem;color:var(--text-2)}
-.read .node{position:absolute;top:36px;left:-1px;width:18px;height:18px;margin-left:-8px;border-radius:50%;background:var(--ground-2);border:2px solid var(--acc)}
-.read li:first-child .node{margin-left:0;left:0}
+/* steps: название над линией, описание под ней */
+.read{margin-top:56px;--gap:clamp(16px,2vw,32px)}
+.read ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto 18px auto;column-gap:var(--gap)}
+.read li{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+.read h3{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:18px;font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem)}
+.read .n{display:block;font-size:1.25rem;color:var(--acc);font-weight:500;margin-bottom:10px}
+.read .node{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;background:var(--ground-2);border:2px solid var(--acc)}
 .read .node::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc)}
-.read .n{display:block;font-size:1.25rem;color:var(--acc);font-weight:500;margin-bottom:12px}
-.read h3{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem)}
-.read p{margin-top:10px;color:var(--text-2)}
-.read.armed .fill{transform:scaleX(0)}
+.read li::before,.read li::after{content:"";position:absolute;grid-row:2;left:0;right:calc(-1 * var(--gap));top:8px;height:2px;background:var(--line-2)}
+.read li::after{background:var(--acc);transform-origin:0 50%}
+.read li:last-child::before,.read li:last-child::after{display:none}
+.read p{padding-top:18px;color:var(--text-2)}
+.read.armed li::after{transform:scaleX(0)}
 .read.armed .node::after{transform:scale(0)}
 .read.armed .node{border-color:var(--line-2)}
-.read.armed.go .fill{transform:none;transition:transform 2.4s linear}
+.read.armed.go li::after{transform:none;transition:transform .48s linear calc(var(--i) * .48s + .2s)}
 .read.armed.go .node::after{transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .48s)}
 .read.armed.go .node{border-color:var(--acc);transition:border-color .1s calc(var(--i) * .48s)}
 
 /* directions as lanes */
 .lanes{margin-top:40px;border-bottom:1px solid var(--line)}
-.ln{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 176px 28px;align-items:center;gap:20px clamp(20px,3vw,48px);padding:26px 12px;border-top:1px solid var(--line);text-decoration:none;transition:background-color .2s}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 208px 28px;align-items:center;gap:20px clamp(20px,3vw,48px);padding:26px 12px;border-top:1px solid var(--line);text-decoration:none;transition:background-color .2s}
 .ln h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.625rem)}
 .ln p{color:var(--text-2)}
-.sig{display:block;width:176px;height:48px}
-.sig path{fill:none;stroke-width:1.6;stroke-linejoin:round}
+.sig{display:block;width:208px;height:57px;overflow:visible}
+.sig path{stroke-width:1.6;stroke-linejoin:round}
+.sig path:not(.f){fill:none}
+.sig .f{stroke:none}
 .ln .ico{color:var(--acc);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .ln:hover{background:#10304B}
 .ln:hover .ico{transform:translateX(5px)}
@@ -210,8 +207,23 @@ svg{flex:none}
 .copy{margin-top:24px;color:var(--text-2)}
 
 /* ---------- responsive ---------- */
+/* офисы: карта страны и мерцающая точка города, как в варианте А */
+.offices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:0}
+.office{display:flex;flex-direction:column;gap:16px;padding:16px 16px 28px;border:1px solid var(--line);border-radius:6px;background:var(--ground-3)}
+.office > :not(.omap){margin-inline:8px}
+.omap{position:relative;aspect-ratio:1000/620;margin-bottom:8px;border-radius:4px;overflow:hidden;background:var(--ground)}
+.omap img{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;z-index:1;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--ground)}
+.pin::before,.pin::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--acc);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.pin::before{animation:pin-ring 2.4s cubic-bezier(.16,1,.3,1) infinite}.pin::after{animation:pin-ring 2.4s cubic-bezier(.16,1,.3,1) 1.2s infinite}}
+@keyframes pin-ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.pin__name{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:var(--pale);color:var(--ink);font-size:1rem;white-space:nowrap}
+.omaps{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.omaps a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;text-decoration:none;font-weight:500;font-size:1rem}
+.omaps a:hover{border-color:var(--acc);color:var(--acc)}
+@media (max-width:900px){.offices{grid-template-columns:1fr}}
 @media (max-width:1040px){
-  .ln{grid-template-columns:minmax(0,1fr) 176px 28px}
+  .ln{grid-template-columns:minmax(0,1fr) 208px 28px}
   .ln p{grid-column:1/2;grid-row:2}
   .ln .sig{grid-row:1/3;grid-column:2}
   .ln .ico{grid-row:1/3;grid-column:3}
@@ -221,14 +233,15 @@ svg{flex:none}
   .ch{padding:28px 0 8px;border-left:0;border-top:1px solid var(--line)}
   .ch p{max-width:60ch}
   .read{margin-top:40px}
-  .read ol{grid-template-columns:1fr;gap:0}
-  .read::before,.read .fill{left:8px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
-  .read .fill{transform-origin:50% 0}
-  .read.armed .fill{transform:scaleY(0)}
-  .read .ticks,.read .end,.read .pos{display:none}
-  .read li{padding:0 0 36px 48px}
+  .read ol{grid-template-columns:1fr;grid-template-rows:none}
+  .read li{display:block;grid-row:auto;padding:0 0 36px 48px}
   .read li:last-child{padding-bottom:0}
-  .read .node,.read li:first-child .node{top:2px;left:0;margin-left:0}
+  .read h3{display:block;padding-bottom:0}
+  .read p{padding-top:10px}
+  .read .node{position:absolute;top:4px;left:0}
+  .read li::before,.read li::after{grid-row:auto;left:8px;right:auto;top:22px;bottom:-4px;width:2px;height:auto}
+  .read li::after{transform-origin:50% 0}
+  .read.armed li::after{transform:scaleY(0)}
   .office{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -338,7 +351,7 @@ svg{flex:none}
       <h2 id="start-h">С чего начать</h2>
       <div class="channels">
         <article class="ch" style="--c:var(--acc)">
-          <svg class="ch-trace" data-ch="1" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg class="ch-trace" data-ch="1" viewBox="0 0 360 72" preserveAspectRatio="none" aria-hidden="true"></svg>
           <h3>Я пациент</h3>
           <p>Подберём исследование под вашу ситуацию и&nbsp;объясним результат.</p>
           <ul class="acts">
@@ -347,7 +360,7 @@ svg{flex:none}
           </ul>
         </article>
         <article class="ch" style="--c:var(--blue)">
-          <svg class="ch-trace" data-ch="2" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg class="ch-trace" data-ch="2" viewBox="0 0 360 72" preserveAspectRatio="none" aria-hidden="true"></svg>
           <h3>Я врач</h3>
           <p>Как направить пациента, требования к&nbsp;образцу, сроки и&nbsp;цены.</p>
           <ul class="acts">
@@ -356,7 +369,7 @@ svg{flex:none}
           </ul>
         </article>
         <article class="ch" style="--c:var(--coral)">
-          <svg class="ch-trace" data-ch="3" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg class="ch-trace" data-ch="3" viewBox="0 0 360 72" preserveAspectRatio="none" aria-hidden="true"></svg>
           <h3>Клиника или организация</h3>
           <p>Подключим генетические исследования в&nbsp;вашей клинике или программе.</p>
           <ul class="acts">
@@ -372,18 +385,14 @@ svg{flex:none}
     <div class="wrap">
       <div class="sec-head">
         <h2 id="how-h">От анализа к&nbsp;ответу</h2>
-        <p class="bp" aria-hidden="true"><span class="mono" data-bp>1000</span> п.&nbsp;н. прочитано</p>
       </div>
       <div class="read" data-read>
-        <span class="ticks" aria-hidden="true"></span>
-        <span class="fill" aria-hidden="true"></span>
-        <span class="end mono" aria-hidden="true">1000</span>
         <ol>
-        <li style="--i:0"><span class="pos mono" aria-hidden="true">0</span><span class="node" aria-hidden="true"></span><span class="n mono">1</span><h3>Выбор исследования</h3><p>В&nbsp;каталоге или вместе с&nbsp;лечащим врачом.</p></li>
-        <li style="--i:1"><span class="pos mono" aria-hidden="true">200</span><span class="node" aria-hidden="true"></span><span class="n mono">2</span><h3>Сдача биоматериала</h3><p>Кровь, мазок со&nbsp;щеки или другой образец — зависит от&nbsp;исследования.</p></li>
-        <li style="--i:2"><span class="pos mono" aria-hidden="true">400</span><span class="node" aria-hidden="true"></span><span class="n mono">3</span><h3>Исследование</h3><p>Образец исследуют в&nbsp;лаборатории Геномед.</p></li>
-        <li style="--i:3"><span class="pos mono" aria-hidden="true">600</span><span class="node" aria-hidden="true"></span><span class="n mono">4</span><h3>Заключение</h3><p>Результат с&nbsp;расшифровкой.</p></li>
-        <li style="--i:4"><span class="pos mono" aria-hidden="true">800</span><span class="node" aria-hidden="true"></span><span class="n mono">5</span><h3>Консультация генетика</h3><p>Результат можно обсудить с&nbsp;врачом-генетиком.</p></li>
+        <li style="--i:0"><h3><span class="n mono">1</span>Выбор исследования</h3><span class="node" aria-hidden="true"></span><p>В&nbsp;каталоге или вместе с&nbsp;лечащим врачом.</p></li>
+        <li style="--i:1"><h3><span class="n mono">2</span>Сдача биоматериала</h3><span class="node" aria-hidden="true"></span><p>Кровь, мазок со&nbsp;щеки или другой образец — зависит от&nbsp;исследования.</p></li>
+        <li style="--i:2"><h3><span class="n mono">3</span>Исследование</h3><span class="node" aria-hidden="true"></span><p>Образец исследуют в&nbsp;лаборатории Геномед.</p></li>
+        <li style="--i:3"><h3><span class="n mono">4</span>Заключение</h3><span class="node" aria-hidden="true"></span><p>Результат с&nbsp;расшифровкой.</p></li>
+        <li style="--i:4"><h3><span class="n mono">5</span>Консультация генетика</h3><span class="node" aria-hidden="true"></span><p>Результат можно обсудить с&nbsp;врачом-генетиком.</p></li>
         </ol>
       </div>
     </div>
@@ -393,12 +402,12 @@ svg{flex:none}
     <div class="wrap">
       <h2 id="dir-h">Направления</h2>
       <ul class="lanes">
-        <li><a class="ln" href="../../catalog.html"><h3>Репродуктивная генетика</h3><p>Обследование пары, носительство, <span class="nw">ПГТ-А</span> и&nbsp;<span class="nw">ПГТ-М</span> при ЭКО</p><svg class="sig" data-seed="11" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="ln" href="../../catalog.html"><h3>Пренатальная диагностика</h3><p>НИПТ и&nbsp;диагностика хромосомных нарушений у&nbsp;плода</p><svg class="sig" data-seed="23" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="ln" href="../../catalog.html"><h3>Онкогенетика</h3><p>Наследственный риск рака, гены BRCA1 и&nbsp;BRCA2, онкопанели</p><svg class="sig" data-seed="37" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="ln" href="../../catalog.html"><h3>Наследственные заболевания</h3><p>Поиск генетической причины болезни: панели, кариотип, хромосомный микроматричный анализ</p><svg class="sig" data-seed="41" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="ln" href="../../catalog.html"><h3>Молекулярная диагностика</h3><p>Точечные тесты, фармакогенетика, установление родства</p><svg class="sig" data-seed="53" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="ln" href="../../catalog.html"><h3>Геномное секвенирование</h3><p>Экзом и&nbsp;геном с&nbsp;интерпретацией</p><svg class="sig" data-seed="67" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Репродуктивная генетика</h3><p>Обследование пары, носительство, <span class="nw">ПГТ-А</span> и&nbsp;<span class="nw">ПГТ-М</span> при ЭКО</p><svg class="sig" data-kind="pair" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Пренатальная диагностика</h3><p>НИПТ и&nbsp;диагностика хромосомных нарушений у&nbsp;плода</p><svg class="sig" data-kind="nipt" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Онкогенетика</h3><p>Наследственный риск рака, гены BRCA1 и&nbsp;BRCA2, онкопанели</p><svg class="sig" data-kind="onco" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Наследственные заболевания</h3><p>Поиск генетической причины болезни: панели, кариотип, хромосомный микроматричный анализ</p><svg class="sig" data-kind="hered" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Молекулярная диагностика</h3><p>Точечные тесты, фармакогенетика, установление родства</p><svg class="sig" data-kind="mol" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="ln" href="../../catalog.html"><h3>Геномное секвенирование</h3><p>Экзом и&nbsp;геном с&nbsp;интерпретацией</p><svg class="sig" data-kind="genome" viewBox="0 0 176 48" aria-hidden="true"></svg><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       </ul>
     </div>
   </section>
@@ -435,14 +444,18 @@ svg{flex:none}
       <h2 id="off-h">Офисы</h2>
       <ul class="offices">
         <li class="office">
+          <div class="omap" aria-hidden="true"><img src="map-uz.svg" alt="" loading="lazy" decoding="async"><span class="pin" style="left:73.21%;top:50.68%"><span class="pin__name">Ташкент</span></span></div>
           <div><h3>Ташкент</h3><p class="country">Узбекистан</p></div>
           <div class="addr"><p>ул.&nbsp;Ракатбоши, 29/31 (на&nbsp;территории SwissLab)</p><p>Пн–Сб 07:00–16:00, Вс 07:00–15:00</p></div>
           <div><a class="tel mono" href="tel:+998884101075">+998 88 410 10 75</a><p class="ent">ООО «Genomed MGC»</p></div>
+          <p class="omaps"><a href="https://yandex.uz/maps/?text=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D0%B0%D0%BA%D0%B0%D1%82%D0%B1%D0%BE%D1%88%D0%B8%2C%2029%2F31" target="_blank" rel="noopener">Яндекс Карты</a><a href="https://2gis.uz/tashkent/search/%D0%A0%D0%B0%D0%BA%D0%B0%D1%82%D0%B1%D0%BE%D1%88%D0%B8%2029%2F31" target="_blank" rel="noopener">2ГИС</a></p>
         </li>
         <li class="office">
+          <div class="omap" aria-hidden="true"><img src="map-kz.svg" alt="" loading="lazy" decoding="async"><span class="pin" style="left:71.76%;top:75.16%"><span class="pin__name">Алматы</span></span></div>
           <div><h3>Алматы</h3><p class="country">Казахстан</p></div>
           <div class="addr"><p>ул.&nbsp;Кашгарская, 69/102</p></div>
           <div><a class="tel mono" href="tel:+77273123162">+7 727 312-31-62</a><p class="ent">ТОО «Genomed (Геномед)»</p></div>
+          <p class="omaps"><a href="https://yandex.kz/maps/?text=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%B0%D1%88%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2C%2069%2F102" target="_blank" rel="noopener">Яндекс Карты</a><a href="https://2gis.kz/almaty/search/%D0%9A%D0%B0%D1%88%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2069%2F102" target="_blank" rel="noopener">2ГИС</a></p>
         </li>
       </ul>
     </div>
@@ -539,33 +552,64 @@ svg{flex:none}
     }
     return d;
   };
+  const ns = 'vector-effect="non-scaling-stroke"';
+  const readPeaks = (seed, n, w) => { const S = w / n; return Array.from({ length: n }, (_, i) => ({ b: B[rnd(seed + i, 0) * 4 | 0], x: S * (i + .5), h: .45 + .5 * rnd(seed + i, 1), s: S * .24 })); };
+  const trace = (pk, w, h, dy = 0, bases = ORDER, extra = '') => bases.map((b) => `<path stroke="${COL[b]}" transform="translate(0 ${dy})" d="${tracePath(pk, w, h, b)}" ${extra}/>`).join('');
+  // роли: пациент — один чистый прочтённый участок; врач — найденный вариант (двойной пик); клиника — много образцов сразу
   $$('.ch-trace').forEach((svg) => {
-    const k = +svg.dataset.ch, n = 7, w = 360, S = w / n;
-    const peaks = Array.from({ length: n }, (_, i) => ({ b: 'A', x: S * (i + .5), h: .35 + .65 * rnd(k * 131 + i, 1), s: S * .22 }));
-    svg.innerHTML = `<path d="${tracePath(peaks, w, 56, 'A')}" vector-effect="non-scaling-stroke"/>`;
+    const k = +svg.dataset.ch, w = 360;
+    if (k === 1) svg.innerHTML = trace(readPeaks(131, 9, w), w, 72, 0, ORDER, ns);
+    if (k === 2) {
+      const pk = readPeaks(262, 9, w), x = 180;
+      pk[4] = { b: 'C', x, h: .92, s: 9.6 }; pk.push({ b: 'T', x, h: .64, s: 9.6 });
+      svg.innerHTML = `<path d="M${x} 0V72" stroke="${COL.T}" stroke-dasharray="3 5" ${ns}/>` + trace(pk, w, 72, 0, ORDER, ns);
+    }
+    if (k === 3) svg.innerHTML = ['A', 'C', 'T'].map((b, j) => {
+      const S = w / 12, pk = Array.from({ length: 12 }, (_, i) => ({ b, x: S * (i + .5), h: .35 + .6 * rnd(393 + j * 31 + i, 1), s: S * .26 }));
+      return trace(pk, w, 24, j * 24, [b], ns);
+    }).join('');
   });
-  $$('.sig').forEach((svg) => {
-    const k = +svg.dataset.seed, n = 8, w = 176, S = w / n;
-    const peaks = Array.from({ length: n }, (_, i) => ({ b: B[rnd(k * 97 + i, 0) * 4 | 0], x: S * (i + .5), h: .4 + .6 * rnd(k * 97 + i, 1), s: S * .3 }));
-    svg.innerHTML = ORDER.map((b) => `<path stroke="${COL[b]}" d="${tracePath(peaks, w, 48, b)}"/>`).join('');
-  });
+  // направления: у каждого свой «результат» — как он выглядит в лаборатории
+  const SW = 176, axis = (y) => `<path d="M0 ${y}H${SW}" stroke="var(--line-2)"/>`;
+  const SIG = {
+    pair: () => { // два прочтения пары, зеркально; общий вариант носительства — коралловый пик
+      const P = (k) => Array.from({ length: 7 }, (_, i) => ({ b: i === 3 ? 'T' : 'C', x: 12 + i * 25.3, h: i === 3 ? .95 : .3 + .5 * rnd(k + i, 1), s: 4.2 }));
+      return axis(24) + trace(P(301), SW, 24, 0, ['C', 'T']) + `<g transform="translate(0 48) scale(1 -1)">${trace(P(419), SW, 24, 0, ['C', 'T'])}</g>`;
+    },
+    nipt: () => axis(46.5) + `<path d="M0 26H${SW}" stroke="var(--text-2)" stroke-dasharray="3 3"/>` + Array.from({ length: 22 }, (_, i) => { // хромосомы 1–22, 21-я выше порога
+      const t = i === 20, h = t ? 40 : 6 + 10 * rnd(500 + i, 1);
+      return `<rect class="f" x="${2 + i * 8}" y="${(46 - h).toFixed(1)}" width="5" height="${h.toFixed(1)}" rx="1" fill="${t ? COL.T : COL.C}"/>`;
+    }).join(''),
+    onco: () => { // прочтение гена с гетерозиготным вариантом: два пика в одной позиции и метка
+      const pk = Array.from({ length: 7 }, (_, i) => ({ b: B[rnd(700 + i, 0) * 4 | 0], x: 12 + i * 25.3, h: .45 + .5 * rnd(700 + i, 1), s: 4.4 }));
+      pk[3] = { b: 'C', x: 87.9, h: .9, s: 4.4 }; pk.push({ b: 'T', x: 87.9, h: .62, s: 4.4 });
+      return trace(pk, SW, 40, 8) + `<path class="f" d="M82.9 0h10l-5 6z" fill="${COL.T}"/>`;
+    },
+    hered: () => { // хромосомный микроматричный анализ: точки по геному, участок потери ниже линии
+      let d = axis(22);
+      for (let i = 0; i < 44; i++) { const del = i >= 20 && i < 30, y = (del ? 36 : 22) + (rnd(900 + i, 1) - .5) * 9; d += `<circle class="f" cx="${2 + i * 4}" cy="${y.toFixed(1)}" r="1.9" fill="${del ? COL.T : COL.C}"/>`; }
+      return d + `<path d="M80 36H118" stroke="${COL.T}" stroke-width="2.4"/>`;
+    },
+    mol: () => { // ПЦР: кривые накопления пересекают порог
+      const cur = (c, b, top) => { let d = ''; for (let x = 0; x <= SW; x += 2) d += (x ? 'L' : 'M') + x + ' ' + (45 - top / (1 + Math.exp(-(x - c) / 8))).toFixed(1); return `<path stroke="${COL[b]}" d="${d}"/>`; };
+      return axis(45.5) + `<path d="M0 28H${SW}" stroke="var(--text-2)" stroke-dasharray="3 3"/>` + cur(62, 'A', 40) + cur(92, 'C', 36) + cur(122, 'T', 31);
+    },
+    genome: () => { // покрытие генома: прочтения по всей длине
+      let d = 'M0 46';
+      for (let x = 0; x <= SW; x += 2) d += `L${x} ${(46 - (.5 + .22 * Math.sin(x / 7) + .28 * rnd(1200 + x, 1)) * 40).toFixed(1)}`;
+      return `<path class="f" d="${d}L${SW} 46Z" fill="${COL.A}"/>` + axis(46.5);
+    },
+  };
+  $$('.sig').forEach((svg) => { svg.innerHTML = SIG[svg.dataset.kind](); });
 
   /* ---------- steps: progress read ---------- */
-  const read = $('[data-read]'), bp = $('[data-bp]');
+  const read = $('[data-read]');
   if (!reduce.matches && 'IntersectionObserver' in window) {
     read.classList.add('armed');
-    bp.textContent = '0000';
     new IntersectionObserver((es, o) => {
       if (!es[0].isIntersecting) return;
       o.disconnect();
       read.classList.add('go');
-      const t0 = performance.now();
-      const tick = (t) => {
-        const p = Math.min(1, (t - t0) / 2400);
-        bp.textContent = String(Math.round(p * 1000)).padStart(4, '0');
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
     }, { threshold: .45 }).observe(read);
   }
 

@@ -1,11 +1,10 @@
-// Тумблер вариантов дизайна для показа: А — текущий сайт, Б–Г — концепты.
+// Тумблер вариантов дизайна для показа: А — текущий сайт, Б и В — концепты.
 (() => {
   const root = new URL('.', document.currentScript.src);
   const VARIANTS = [
     ['А', 'index.html', 'Текущий'],
-    ['Б', 'concepts/a/index.html', 'Жеті ата'],
-    ['В', 'concepts/b/index.html', 'Икат'],
-    ['Г', 'concepts/c/index.html', 'Секвенс'],
+    ['Б', 'concepts/a/index.html', 'Родословная'],
+    ['В', 'concepts/c/index.html', 'Секвенатор'],
   ];
   const norm = (p) => p.replace(/index\.html$/, '');
   const here = norm(location.pathname);
